@@ -1,0 +1,388 @@
+:root {
+    --primary-emerald: #0F4C3A;
+    --primary-dark: #093327;
+    --accent-gold: #C59B27;
+    --accent-gold-hover: #b0881e;
+    --bg-ivory: #F8FAFC;
+    --bg-soft-emerald: #F1F6F4;
+    --text-main: #1E293B;
+    --text-muted: #64748B;
+    --border-subtle: #E2E8F0;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--text-main);
+    background-color: #FFFFFF;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+.font-serif {
+    font-family: 'Lora', serif;
+    color: var(--text-main);
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+    background-color: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 1rem 0;
+}
+
+.navbar-brand {
+    font-family: 'Lora', serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--primary-emerald) !important;
+    letter-spacing: -0.01em;
+}
+
+.nav-link {
+    font-weight: 500;
+    color: var(--text-main) !important;
+    font-size: 0.95rem;
+    padding: 0.5rem 1rem !important;
+    transition: color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--primary-emerald) !important;
+    font-weight: 600;
+}
+
+/* ================= BUTTONS ================= */
+.btn-emerald {
+    background-color: var(--primary-emerald);
+    color: #FFFFFF;
+    border: 1px solid var(--primary-emerald);
+    padding: 0.65rem 1.5rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border-radius: 6px;
+    transition: all 0.25s ease;
+}
+
+.btn-emerald:hover {
+    background-color: var(--primary-dark);
+    border-color: var(--primary-dark);
+    color: #FFFFFF;
+    transform: translateY(-1px);
+}
+
+.btn-outline-emerald {
+    background-color: transparent;
+    color: var(--primary-emerald);
+    border: 1.5px solid var(--primary-emerald);
+    padding: 0.65rem 1.5rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border-radius: 6px;
+    transition: all 0.25s ease;
+}
+
+.btn-outline-emerald:hover {
+    background-color: var(--primary-emerald);
+    color: #FFFFFF;
+}
+
+/* ================= PAGE HEADER (HALAMAN DALAM) ================= */
+.page-header {
+    background: linear-gradient(180deg, var(--bg-soft-emerald) 0%, #FFFFFF 100%);
+    padding: 3.5rem 0 2.75rem;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.breadcrumb-item a {
+    color: var(--primary-emerald);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.section-divider {
+    width: 48px;
+    height: 3px;
+    background-color: var(--accent-gold);
+    margin-top: 0.75rem;
+    margin-bottom: 1.25rem;
+}
+
+/* ================= FILTER PILLS ================= */
+.filter-pill {
+    border: 1px solid var(--border-subtle);
+    background-color: #FFFFFF;
+    color: var(--text-main);
+    font-size: 0.88rem;
+    font-weight: 500;
+    padding: 0.45rem 1.1rem;
+    border-radius: 50px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.filter-pill:hover {
+    border-color: var(--primary-emerald);
+    color: var(--primary-emerald);
+}
+
+.filter-pill.active {
+    background-color: var(--primary-emerald);
+    border-color: var(--primary-emerald);
+    color: #FFFFFF;
+}
+
+/* ================= ARTICLE CARDS ================= */
+.article-card {
+    background-color: #FFFFFF;
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 1.75rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.2s ease;
+}
+
+.article-card:hover {
+    border-color: #CBD5E1;
+    box-shadow: 0 8px 20px rgba(15, 76, 58, 0.06);
+    transform: translateY(-2px);
+}
+
+.category-tag {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--primary-emerald);
+    background-color: var(--bg-soft-emerald);
+    padding: 0.25rem 0.65rem;
+    border-radius: 4px;
+    text-decoration: none;
+}
+
+.article-title-link {
+    color: var(--text-main);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.article-title-link:hover {
+    color: var(--primary-emerald);
+}
+
+.read-more-link {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--primary-emerald);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.read-more-link:hover {
+    color: var(--accent-gold-hover);
+}
+
+/* ================= PAGINATION ================= */
+.pagination .page-link {
+    color: var(--primary-emerald);
+    border-color: var(--border-subtle);
+    padding: 0.5rem 0.9rem;
+}
+
+.pagination .page-item.active .page-link {
+    background-color: var(--primary-emerald);
+    border-color: var(--primary-emerald);
+    color: #FFFFFF;
+}
+
+/* ================= LONG-FORM READING (DETAIL ARTIKEL) ================= */
+.article-content {
+    max-width: 740px;
+    margin: 0 auto;
+    font-size: 1.06rem;
+    line-height: 1.85;
+    color: #273449;
+}
+
+.article-content h2,
+.article-content h3 {
+    margin-top: 2.25rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+}
+
+.article-content blockquote {
+    background-color: var(--bg-soft-emerald);
+    border-left: 4px solid var(--accent-gold);
+    padding: 1.25rem 1.5rem;
+    margin: 1.75rem 0;
+    border-radius: 0 8px 8px 0;
+    font-family: 'Lora', serif;
+    font-style: italic;
+    color: var(--primary-dark);
+}
+
+/* ================= FOOTER ================= */
+.footer {
+    background-color: #09261D;
+    color: #CBD5E1;
+    padding: 3.5rem 0 2rem;
+    font-size: 0.92rem;
+}
+
+.footer h5 {
+    color: #FFFFFF;
+    font-size: 1.1rem;
+}
+
+.footer a {
+    color: #CBD5E1;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.footer a:hover {
+    color: var(--accent-gold);
+}
+
+/* ================= HERO SECTION (BERANDA) ================= */
+.hero-section {
+    background: linear-gradient(180deg, var(--bg-soft-emerald) 0%, #FFFFFF 100%);
+    padding: 5rem 0 4.5rem;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.hero-badge {
+    display: inline-block;
+    background-color: rgba(15, 76, 58, 0.08);
+    color: var(--primary-emerald);
+    font-weight: 600;
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 0.4rem 0.9rem;
+    border-radius: 50px;
+    border-left: 3px solid var(--accent-gold);
+}
+
+.hero-title {
+    font-size: clamp(2rem, 4vw, 2.85rem);
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--primary-dark);
+}
+
+.hero-photo-wrapper {
+    position: relative;
+    max-width: 360px;
+    margin: 0 auto;
+}
+
+.hero-photo-wrapper::before {
+    content: "";
+    position: absolute;
+    top: 14px;
+    right: -14px;
+    width: 100%;
+    height: 100%;
+    border: 2px solid var(--accent-gold);
+    border-radius: 12px;
+    z-index: 0;
+}
+
+.hero-photo {
+    position: relative;
+    z-index: 1;
+    border-radius: 12px;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    box-shadow: 0 12px 30px rgba(15, 76, 58, 0.12);
+    background-color: #E2E8F0;
+}
+
+/* ================= PILLAR CARDS (BERANDA) ================= */
+.pillar-card {
+    background-color: #FFFFFF;
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 2rem;
+    height: 100%;
+    transition: all 0.25s ease;
+}
+
+.pillar-card:hover {
+    border-color: var(--primary-emerald);
+    box-shadow: 0 10px 25px rgba(15, 76, 58, 0.06);
+    transform: translateY(-3px);
+}
+
+.pillar-icon {
+    width: 48px;
+    height: 48px;
+    background-color: var(--bg-soft-emerald);
+    color: var(--primary-emerald);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 1.25rem;
+}
+
+/* ================= FEATURED & QUOTE (BERANDA) ================= */
+.articles-section {
+    background-color: var(--bg-ivory);
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.featured-article {
+    background-color: #FFFFFF;
+    border: 1px solid var(--border-subtle);
+    border-left: 4px solid var(--primary-emerald);
+    border-radius: 10px;
+    padding: 2.25rem;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+}
+
+.quote-section {
+    background-color: var(--primary-emerald);
+    color: #FFFFFF;
+    padding: 4.5rem 0;
+}
+
+.quote-text {
+    font-family: 'Lora', serif;
+    font-size: clamp(1.3rem, 2.5vw, 1.75rem);
+    font-style: italic;
+    line-height: 1.65;
+    color: #FFFFFF;
+}
+
+.quote-author {
+    color: #E2E8F0;
+    font-size: 0.95rem;
+    letter-spacing: 0.03em;
+}
+
+.artikel-body img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 1rem 0;
+}
+
+.artikel-body p {
+    margin-bottom: 1.25rem;
+}

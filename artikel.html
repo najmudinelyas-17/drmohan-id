@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tulisan &amp; Opini — Dr. Mohan, S.E., M.E.I.</title>
+    <meta name="description"
+        content="Arsip tulisan, opini, dan kajian Dr. Mohan, S.E., M.E.I. seputar zakat, ekonomi syariah, dakwah, dan refleksi pengembangan diri.">
+
+    <!-- Bootstrap 5.3 CSS & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Global Custom CSS -->
+    <link href="assets/css/style.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Dr. Mohan, S.E., M.E.I.</a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="profil.html">Profil</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="artikel.html">Tulisan &amp; Opini</a></li>
+                    <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak &amp; Undangan</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- PAGE HEADER -->
+    <header class="page-header">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb small mb-2">
+                    <li class="breadcrumb-item"><a href="index.html">Beranda</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Tulisan &amp; Opini</li>
+                </ol>
+            </nav>
+            <h1 class="h2 fw-bold mb-0">Tulisan &amp; Opini</h1>
+            <div class="section-divider"></div>
+            <p class="text-muted mb-0" style="max-width: 650px;">
+                Kumpulan gagasan, kajian tata kelola dana zakat, metodologi dakwah, dan catatan refleksi spiritual yang
+                didokumentasikan secara berkala.
+            </p>
+        </div>
+    </header>
+
+    <!-- FILTER & SEARCH BAR -->
+    <section class="py-4 border-bottom bg-white">
+        <div class="container">
+            <div class="row g-3 align-items-center justify-content-between">
+                <!-- Filter Kategori -->
+                <div class="col-lg-8 d-flex flex-wrap gap-2" id="categoryFilters">
+                    <button class="filter-pill active" data-filter="all">Semua Tulisan</button>
+                    <button class="filter-pill" data-filter="zakat-ekonomi">Zakat &amp; Ekonomi Syariah</button>
+                    <button class="filter-pill" data-filter="dakwah-pemikiran">Dakwah &amp; Pemikiran</button>
+                    <button class="filter-pill" data-filter="refleksi-spiritual">Refleksi Spiritual</button>
+                </div>
+
+                <!-- Pencarian Instan -->
+                <div class="col-lg-4">
+                    <div class="input-group">
+                        <span class="input-group-text bg-white border-end-0 text-muted">
+                            <i class="bi bi-search"></i>
+                        </span>
+                        <input type="text" id="searchInput" class="form-control border-start-0"
+                            placeholder="Cari judul atau topik tulisan...">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DAFTAR ARTIKEL -->
+    <main class="py-5" style="background-color: var(--bg-ivory);">
+        <div class="container">
+            <div class="row g-4" id="articleList">
+
+                <!-- Item 1 -->
+                <div class="col-md-6 col-lg-4 article-item" data-category="refleksi-spiritual">
+                    <article class="article-card">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="category-tag">Refleksi Spiritual</span>
+                                <span class="text-muted small">1 Nov 2026</span>
+                            </div>
+                            <h2 class="h5 fw-bold mb-2">
+                                <a href="artikel-detail.html" class="article-title-link">
+                                    Jangan Hanya Membuat Manusia Sejahtera, Bantu Mereka Menemukan Jalan Pulang kepada
+                                    Allah
+                                </a>
+                            </h2>
+                            <p class="text-muted small mb-4">
+                                Kesejahteraan materi tanpa arah spiritual sering kali menyisakan kehampaan. Pendampingan
+                                umat perlu menyentuh aspek lahiriah sekaligus ketenangan batin.
+                            </p>
+                        </div>
+                        <div class="pt-3 border-top d-flex justify-content-between align-items-center">
+                            <span class="text-muted small"><i class="bi bi-clock me-1"></i>5 menit baca</span>
+                            <a href="artikel-detail.html" class="read-more-link">Baca <i
+                                    class="bi bi-arrow-right"></i></a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="col-md-6 col-lg-4 article-item" data-category="refleksi-spiritual">
+                    <article class="article-card">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="category-tag">Refleksi Spiritual</span>
+                                <span class="text-muted small">29 Okt 2026</span>
+                            </div>
+                            <h2 class="h5 fw-bold mb-2">
+                                <a href="artikel-detail.html" class="article-title-link">
+                                    Jangan Diperbudak Keinginan, Belajarlah Mensyukuri Takaran Kehidupan
+                                </a>
+                            </h2>
+                            <p class="text-muted small mb-4">
+                                Hidup akan terasa lebih tenang ketika kita mulai mengurangi keinginan yang tidak perlu
+                                dan mensyukuri setiap takaran rezeki dari Allah.
+                            </p>
+                        </div>
+                        <div class="pt-3 border-top d-flex justify-content-between align-items-center">
+                            <span class="text-muted small"><i class="bi bi-clock me-1"></i>4 menit baca</span>
+                            <a href="artikel-detail.html" class="read-more-link">Baca <i
+                                    class="bi bi-arrow-right"></i></a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="col-md-6 col-lg-4 article-item" data-category="zakat-ekonomi">
+                    <article class="article-card">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="category-tag">Zakat &amp; Ekonomi Syariah</span>
+                                <span class="text-muted small">20 Agu 2026</span>
+                            </div>
+                            <h2 class="h5 fw-bold mb-2">
+                                <a href="artikel-detail.html" class="article-title-link">
+                                    BAZNAS Bukan Sekadar Lembaga Penggalangan Sumbangan
+                                </a>
+                            </h2>
+                            <p class="text-muted small mb-4">
+                                Membangun kesadaran ibadah harta, keadilan sosial, dan ketahanan nasional melalui tata
+                                kelola zakat yang profesional dan amanah.
+                            </p>
+                        </div>
+                        <div class="pt-3 border-top d-flex justify-content-between align-items-center">
+                            <span class="text-muted small"><i class="bi bi-clock me-1"></i>6 menit baca</span>
+                            <a href="artikel-detail.html" class="read-more-link">Baca <i
+                                    class="bi bi-arrow-right"></i></a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="col-md-6 col-lg-4 article-item" data-category="zakat-ekonomi">
+                    <article class="article-card">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="category-tag">Zakat &amp; Ekonomi Syariah</span>
+                                <span class="text-muted small">15 Agu 2026</span>
+                            </div>
+                            <h2 class="h5 fw-bold mb-2">
+                                <a href="artikel-detail.html" class="article-title-link">
+                                    Mengenal Penyaluran Zakat Berdasarkan Jangka Waktu
+                                </a>
+                            </h2>
+                            <p class="text-muted small mb-4">
+                                Memahami skema penyaluran dana zakat kepada 8 asnaf ditinjau dari sifat program jangka
+                                pendek (konsumtif) dan jangka panjang (produktif).
+                            </p>
+                        </div>
+                        <div class="pt-3 border-top d-flex justify-content-between align-items-center">
+                            <span class="text-muted small"><i class="bi bi-clock me-1"></i>5 menit baca</span>
+                            <a href="artikel-detail.html" class="read-more-link">Baca <i
+                                    class="bi bi-arrow-right"></i></a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Item 5 -->
+                <div class="col-md-6 col-lg-4 article-item" data-category="dakwah-pemikiran">
+                    <article class="article-card">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="category-tag">Dakwah &amp; Pemikiran</span>
+                                <span class="text-muted small">4 Apr 2026</span>
+                            </div>
+                            <h2 class="h5 fw-bold mb-2">
+                                <a href="artikel-detail.html" class="article-title-link">
+                                    Karakteristik dan Segmentasi Dakwah 4 Imam Mazhab
+                                </a>
+                            </h2>
+                            <p class="text-muted small mb-4">
+                                Menelaah corak pendekatan rasional dan kontekstual Imam Abu Hanifah, Imam Malik, Imam
+                                Syafi'i, dan Imam Ahmad bin Hanbal dalam berdakwah.
+                            </p>
+                        </div>
+                        <div class="pt-3 border-top d-flex justify-content-between align-items-center">
+                            <span class="text-muted small"><i class="bi bi-clock me-1"></i>7 menit baca</span>
+                            <a href="artikel-detail.html" class="read-more-link">Baca <i
+                                    class="bi bi-arrow-right"></i></a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Item 6 -->
+                <div class="col-md-6 col-lg-4 article-item" data-category="zakat-ekonomi">
+                    <article class="article-card">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="category-tag">Zakat &amp; Ekonomi Syariah</span>
+                                <span class="text-muted small">28 Sep 2025</span>
+                            </div>
+                            <h2 class="h5 fw-bold mb-2">
+                                <a href="artikel-detail.html" class="article-title-link">
+                                    Penyimpangan-Penyimpangan Dalam Pengelolaan Dana Zakat
+                                </a>
+                            </h2>
+                            <p class="text-muted small mb-4">
+                                Identifikasi titik rawan dalam pengelolaan dana zakat dari aspek kepatuhan syariah
+                                hingga tata kelola distribusi agar terhindar dari penyimpangan.
+                            </p>
+                        </div>
+                        <div class="pt-3 border-top d-flex justify-content-between align-items-center">
+                            <span class="text-muted small"><i class="bi bi-clock me-1"></i>6 menit baca</span>
+                            <a href="artikel-detail.html" class="read-more-link">Baca <i
+                                    class="bi bi-arrow-right"></i></a>
+                        </div>
+                    </article>
+                </div>
+
+            </div>
+
+            <!-- Pesan jika pencarian kosong -->
+            <div id="emptyState" class="text-center py-5 d-none">
+                <i class="bi bi-journal-x display-4 text-muted"></i>
+                <h3 class="h5 mt-3">Tulisan tidak ditemukan</h3>
+                <p class="text-muted small">Coba gunakan kata kunci lain atau pilih kategori "Semua Tulisan".</p>
+            </div>
+
+            <!-- Pagination -->
+            <nav aria-label="Navigasi halaman artikel" class="mt-5">
+                <ul class="pagination justify-content-center">
+                    <li class="page-item disabled"><a class="page-link" href="#">Sebelumnya</a></li>
+                    <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                    <li class="page-item"><a class="page-link" href="#">2</a></li>
+                    <li class="page-item"><a class="page-link" href="#">Berikutnya</a></li>
+                </ul>
+            </nav>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row gy-4 pb-4 border-bottom border-secondary border-opacity-25">
+                <div class="col-lg-5">
+                    <h5 class="font-serif fw-bold mb-3">Dr. Mohan, S.E., M.E.I.</h5>
+                    <p class="small text-light opacity-75 mb-0" style="max-width: 400px;">
+                        Penggiat Zakat di Badan Amil Zakat Nasional (BAZNAS) dan pemerhati perkembangan masyarakat.
+                        Seluruh tulisan di situs ini merupakan dokumentasi gagasan dan refleksi pribadi.
+                    </p>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <h5 class="fw-semibold mb-3">Navigasi</h5>
+                    <ul class="list-unstyled d-flex flex-column gap-2 small">
+                        <li><a href="index.html">Beranda</a></li>
+                        <li><a href="profil.html">Profil &amp; Biografi</a></li>
+                        <li><a href="artikel.html">Tulisan &amp; Opini</a></li>
+                        <li><a href="kontak.html">Kontak &amp; Undangan</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-4">
+                    <h5 class="fw-semibold mb-3">Kategori Kajian</h5>
+                    <ul class="list-unstyled d-flex flex-column gap-2 small">
+                        <li><a href="artikel.html?kategori=zakat-ekonomi">Zakat &amp; Ekonomi Syariah</a></li>
+                        <li><a href="artikel.html?kategori=dakwah-pemikiran">Dakwah &amp; Pemikiran Islam</a></li>
+                        <li><a href="artikel.html?kategori=refleksi-spiritual">Pengembangan Diri &amp; Spiritual</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-4 d-flex flex-wrap justify-content-between align-items-center small opacity-75">
+                <span>&copy; 2026 Dr. Mohan, S.E., M.E.I. Hak Cipta Dilindungi.</span>
+                <span>Personal Website &amp; Digital Archive</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Script Filter Kategori & Pencarian -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const filterButtons = document.querySelectorAll('#categoryFilters .filter-pill');
+            const searchInput = document.getElementById('searchInput');
+            const articles = document.querySelectorAll('.article-item');
+            const emptyState = document.getElementById('emptyState');
+
+            let activeCategory = 'all';
+
+            function filterArticles() {
+                const keyword = searchInput.value.toLowerCase().trim();
+                let visibleCount = 0;
+
+                articles.forEach(item => {
+                    const itemCategory = item.getAttribute('data-category');
+                    const textContent = item.textContent.toLowerCase();
+
+                    const matchCategory = (activeCategory === 'all' || itemCategory === activeCategory);
+                    const matchKeyword = textContent.includes(keyword);
+
+                    if (matchCategory && matchKeyword) {
+                        item.classList.remove('d-none');
+                        visibleCount++;
+                    } else {
+                        item.classList.add('d-none');
+                    }
+                });
+
+                emptyState.classList.toggle('d-none', visibleCount > 0);
+            }
+
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', function () {
+                    filterButtons.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    activeCategory = this.getAttribute('data-filter');
+                    filterArticles();
+                });
+            });
+
+            searchInput.addEventListener('input', filterArticles);
+
+            // Tangkap parameter URL (?kategori=... atau ?q=...) dari Beranda
+            const urlParams = new URLSearchParams(window.location.search);
+            const paramKategori = urlParams.get('kategori');
+            const paramQuery = urlParams.get('q');
+
+            if (paramKategori) {
+                const targetBtn = document.querySelector(`[data-filter="${paramKategori}"]`);
+                if (targetBtn) targetBtn.click();
+            }
+            if (paramQuery) {
+                searchInput.value = paramQuery;
+                filterArticles();
+            }
+        });
+    </script>
+</body>
+
+</html>
