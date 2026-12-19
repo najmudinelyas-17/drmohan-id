@@ -4,15 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BAZNAS Bukan Sekadar Lembaga Penggalangan Sumbangan — Dr. Mohan, S.E., M.E.I.</title>
-    <meta name="description"
-        content="Membangun kesadaran ibadah harta, keadilan sosial, dan ketahanan nasional melalui tata kelola zakat yang amanah dan produktif.">
-
-    <!-- OpenGraph Meta Tags (Agar tampilan rapi saat tautan dibagikan ke WhatsApp/Media Sosial) -->
-    <meta property="og:title" content="BAZNAS Bukan Sekadar Lembaga Penggalangan Sumbangan — Dr. Mohan, S.E., M.E.I.">
-    <meta property="og:description"
-        content="Membangun kesadaran ibadah harta, keadilan sosial, dan ketahanan nasional melalui tata kelola zakat yang amanah dan produktif.">
-    <meta property="og:type" content="article">
+    <title>Detail Tulisan — Dr. Mohan, S.E., M.E.I.</title>
+    <meta name="description" content="Halaman baca tulisan dan opini Dr. Mohan, S.E., M.E.I.">
 
     <!-- Bootstrap 5.3 CSS & Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -25,255 +18,176 @@
         rel="stylesheet">
     <!-- Global Custom CSS -->
     <link href="assets/css/style.css" rel="stylesheet">
+    <style>
+        .reading-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0;
+            background-color: var(--accent-blue);
+            z-index: 1080;
+            transition: width 0.1s linear;
+        }
+    </style>
 </head>
 
 <body>
+    <div class="reading-progress" id="readingProgress"></div>
 
-    <!-- NAVBAR -->
+    <!-- 1. NAVBAR -->
     <nav class="navbar navbar-expand-lg sticky-top">
         <div class="container">
             <a class="navbar-brand" href="index.html">Dr. Mohan, S.E., M.E.I.</a>
-            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
+
             <div class="collapse navbar-collapse" id="mainNav">
                 <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
                     <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
                     <li class="nav-item"><a class="nav-link" href="profil.html">Profil</a></li>
                     <li class="nav-item"><a class="nav-link active" href="artikel.html">Tulisan &amp; Opini</a></li>
                     <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak &amp; Undangan</a></li>
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <button class="btn btn-sm btn-outline-secondary px-3 py-2" data-bs-toggle="modal"
+                            data-bs-target="#searchModal" title="Cari Tulisan">
+                            <i class="bi bi-search me-1"></i> Cari
+                        </button>
+                    </li>
                 </ul>
             </div>
         </div>
     </nav>
 
-    <!-- HEADER ARTIKEL -->
+    <!-- 2. PAGE HEADER -->
     <header class="page-header">
         <div class="container">
-            <div class="mx-auto" style="max-width: 740px;">
-                <nav aria-label="breadcrumb" class="mb-3">
-                    <ol class="breadcrumb small mb-0">
-                        <li class="breadcrumb-item"><a href="index.html">Beranda</a></li>
-                        <li class="breadcrumb-item"><a href="artikel.html">Tulisan &amp; Opini</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">Baca Artikel</li>
-                    </ol>
-                </nav>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-3 small">
+                    <li class="breadcrumb-item"><a href="index.html">Beranda</a></li>
+                    <li class="breadcrumb-item"><a href="artikel.html">Tulisan &amp; Opini</a></li>
+                    <li class="breadcrumb-item active" aria-current="page" id="breadcrumbTitle">Detail Tulisan</li>
+                </ol>
+            </nav>
 
-                <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
-                    <a href="artikel.html?kategori=zakat-ekonomi" class="category-tag">Zakat &amp; Ekonomi Syariah</a>
-                    <span class="text-muted small">• Kamis, 20 Agustus 2026</span>
-                    <span class="text-muted small">• <i class="bi bi-clock me-1"></i>6 menit baca</span>
-                </div>
-
-                <h1 class="fw-bold mb-3"
-                    style="font-size: clamp(1.75rem, 3.5vw, 2.45rem); line-height: 1.3; color: var(--primary-dark);">
-                    BAZNAS Bukan Sekadar Lembaga Penggalangan Sumbangan
-                </h1>
-
-                <p class="lead text-muted mb-0" style="font-size: 1.08rem;">
-                    Membangun Kesadaran Ibadah Harta, Keadilan Sosial, dan Ketahanan Nasional
-                </p>
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                <span class="category-tag" id="articleCategory">Zakat &amp; Ekonomi Syariah</span>
+                <span class="text-muted small" id="articleMeta">• 20 Agustus 2026 • 6 menit baca</span>
             </div>
+
+            <h1 class="h2 fw-bold mb-3" id="articleTitle" style="max-width: 820px;">
+                BAZNAS Bukan Sekadar Lembaga Penggalangan Sumbangan
+            </h1>
+            <p class="text-muted mb-0 small">
+                Oleh <strong>Dr. Mohan, S.E., M.E.I.</strong>
+            </p>
         </div>
     </header>
 
-    <!-- KONTEN UTAMA ARTIKEL -->
-    <main class="py-5">
+    <!-- 3. ISI ARTIKEL -->
+    <section class="py-5">
         <div class="container">
-            <article class="article-content">
-                <!-- Metadata Penulis Ringkas -->
-                <div class="d-flex align-items-center gap-3 pb-4 mb-4 border-bottom">
-                    <img src="https://placehold.co/100x100/0F4C3A/FFFFFF?text=DM" alt="Dr. Mohan"
-                        class="rounded-circle object-fit-cover" width="48" height="48">
-                    <div>
-                        <div class="fw-semibold text-dark" style="font-size: 0.95rem;">Oleh: Dr. Mohan, S.E., M.E.I.
+            <div class="row gy-5">
+                <div class="col-lg-8">
+                    <div id="externalNotice" class="alert border-0 mb-4 d-none"
+                        style="background-color: var(--accent-cream); color: var(--primary-navy);">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                            <div class="small">
+                                <strong>Konten Eksternal:</strong> Tulisan ini merujuk ke sumber luar.
+                            </div>
+                            <a id="externalNoticeLink" href="#" target="_blank" rel="noopener noreferrer"
+                                class="btn btn-sm btn-emerald">
+                                Buka Sumber Asli <i class="bi bi-box-arrow-up-right ms-1"></i>
+                            </a>
                         </div>
-                        <div class="text-muted small">Penggiat Zakat di BAZNAS &amp; Pemerhati Ekonomi Syariah</div>
                     </div>
-                </div>
 
-                <!-- Isi Tulisan -->
-                <p>
-                    Dalam pandangan sebagian masyarakat, lembaga pengelola zakat sering kali masih dipersepsikan sebatas
-                    panitia pengumpul dan pembagi sumbangan karitatif. Cara pandang ini sesungguhnya menyempitkan makna
-                    besar zakat dalam arsitektur peradaban Islam dan pembangunan nasional.
-                </p>
+                    <article class="article-content artikel-body mx-0" id="articleBody">
+                        <p>
+                            Pengelolaan zakat sering kali dipersepsikan secara sempit sebatas aktivitas penghimpunan
+                            dana dan penyaluran bantuan sesaat. Padahal, dalam kerangka ekonomi Islam, zakat adalah
+                            instrumen keadilan sosial sekaligus pilar ketahanan ekonomi umat.
+                        </p>
+                        <h2>Dari Karitatif Menuju Pemberdayaan</h2>
+                        <p>
+                            Lembaga amil zakat yang profesional perlu menyeimbangkan bantuan darurat bagi kelompok
+                            rentan dengan program pemberdayaan yang terukur. Pendampingan usaha, literasi keuangan,
+                            dan penguatan kapasitas mustahik menjadi kunci agar penerima manfaat dapat berdaya.
+                        </p>
+                        <blockquote>
+                            “Zakat bukan hanya ibadah individual, melainkan sistem ekonomi sosial yang bila dikelola
+                            dengan amanah, adil, dan produktif, mampu mengangkat martabat umat.”
+                        </blockquote>
+                        <p>
+                            Kepercayaan publik tumbuh dari transparansi pelaporan, ketepatan sasaran, serta konsistensi
+                            edukasi kepada masyarakat.
+                        </p>
+                    </article>
 
-                <p>
-                    Zakat bukan sekadar wujud belas kasihan dari yang mampu kepada yang kekurangan, melainkan kewajiban
-                    syariah yang memiliki dimensi ibadah vertikal sekaligus instrumen keadilan ekonomi yang terukur.
-                </p>
-
-                <blockquote>
-                    “Ambillah zakat dari sebagian harta mereka, dengan zakat itu kamu membersihkan dan menyucikan
-                    mereka, dan berdoalah untuk mereka. Sesungguhnya doa kamu itu menjadi ketenteraman jiwa bagi
-                    mereka.”
-                    <footer class="blockquote-footer mt-2 mb-0 text-muted"
-                        style="font-style: normal; font-size: 0.88rem;">
-                        Q.S. At-Taubah: 103
-                    </footer>
-                </blockquote>
-
-                <h2>1. Membangun Kesadaran Ibadah Harta</h2>
-                <p>
-                    Ketika seseorang menunaikan zakat melalui lembaga resmi, proses yang terjadi bukan sekadar transaksi
-                    finansial. Di dalamnya terdapat pendidikan spiritual bahwa di dalam setiap harta yang dimiliki,
-                    terdapat hak orang lain yang wajib ditunaikan sesuai ketentuan syariat.
-                </p>
-                <p>
-                    Kesadaran ini membersihkan jiwa muzaki dari sifat kikir sekaligus menumbuhkan empati sosial yang
-                    nyata di tengah masyarakat.
-                </p>
-
-                <h2>2. Dari Karitatif Menuju Pemberdayaan Produktif</h2>
-                <p>
-                    Tantangan utama pengelolaan dana umat adalah memastikan penyaluran tidak berhenti pada bantuan
-                    konsumtif sesaat, kecuali bagi mustahik yang memang berada dalam kondisi darurat atau tidak lagi
-                    produktif secara fisik.
-                </p>
-                <p>
-                    Melalui pendampingan usaha, akses permodalan syariah, beasiswa pendidikan, dan layanan kesehatan
-                    yang terintegrasi, dana zakat berperan mengubah posisi mustahik menjadi muzaki di masa mendatang.
-                </p>
-
-                <h2>3. Kontribusi terhadap Ketahanan Sosial dan Nasional</h2>
-                <p>
-                    Kesenjangan ekonomi merupakan salah satu sumber kerentanan sosial. Ketika instrumen zakat, infak,
-                    dan sedekah dikelola secara amanah, transparan, dan profesional oleh negara bersama masyarakat,
-                    hasilnya menjadi bantalan sosial yang memperkokoh ketahanan bangsa.
-                </p>
-
-                <!-- BAGIAN SHARE ARTIKEL -->
-                <div class="mt-5 pt-4 border-top d-flex flex-wrap justify-content-between align-items-center gap-3">
-                    <span class="fw-semibold small text-uppercase text-muted" style="letter-spacing: 0.04em;">
-                        Bagikan Tulisan Ini:
-                    </span>
-                    <div class="d-flex flex-wrap gap-2">
-                        <a href="#" id="shareWa" target="_blank" rel="noopener" class="btn btn-sm btn-success px-3">
-                            <i class="bi bi-whatsapp me-1"></i> WhatsApp
+                    <!-- Bagikan & Navigasi -->
+                    <div class="mt-5 pt-4 border-top d-flex flex-wrap justify-content-between align-items-center gap-3">
+                        <a href="artikel.html" class="btn btn-outline-emerald btn-sm">
+                            <i class="bi bi-arrow-left me-1"></i> Kembali ke Arsip
                         </a>
-                        <a href="#" id="shareFb" target="_blank" rel="noopener"
-                            class="btn btn-sm btn-outline-secondary px-3">
-                            <i class="bi bi-facebook me-1"></i> Facebook
-                        </a>
-                        <button type="button" id="copyLinkBtn" class="btn btn-sm btn-outline-emerald px-3">
-                            <i class="bi bi-link-45deg me-1"></i> Salin Tautan
-                        </button>
-                    </div>
-                </div>
-
-                <!-- KOTAK PROFIL PENULIS (AUTHOR BOX) -->
-                <div class="mt-5 p-4 rounded-3 border" style="background-color: var(--bg-soft-emerald);">
-                    <div class="row align-items-center gy-3">
-                        <div class="col-auto">
-                            <img src="https://placehold.co/160x160/0F4C3A/FFFFFF?text=Dr.+Mohan"
-                                alt="Dr. Mohan, S.E., M.E.I." class="rounded-3 object-fit-cover" width="84" height="84">
-                        </div>
-                        <div class="col">
-                            <span class="small fw-semibold text-uppercase"
-                                style="color: var(--primary-emerald); letter-spacing: 0.04em;">Tentang Penulis</span>
-                            <h3 class="h5 fw-bold mb-1">Dr. Mohan, S.E., M.E.I.</h3>
-                            <p class="small text-muted mb-2">
-                                Penggiat Zakat di Badan Amil Zakat Nasional (BAZNAS) serta pemerhati ekonomi Islam dan
-                                pengembangan masyarakat. Aktif menulis kajian seputar manajemen dana umat, dakwah, dan
-                                refleksi diri.
-                            </p>
-                            <a href="profil.html" class="read-more-link small">Lihat Profil Lengkap <i
-                                    class="bi bi-arrow-right"></i></a>
+                        <div class="d-flex flex-wrap align-items-center gap-2">
+                            <span class="small text-muted me-1">Bagikan:</span>
+                            <button type="button" id="copyLinkBtn" class="btn btn-sm btn-emerald">
+                                <i class="bi bi-link-45deg me-1"></i> Salin Tautan
+                            </button>
+                            <a id="shareLinkedIn" href="#" target="_blank" rel="noopener noreferrer"
+                                class="btn btn-sm btn-outline-emerald">
+                                <i class="bi bi-linkedin"></i>
+                            </a>
                         </div>
                     </div>
                 </div>
-            </article>
-        </div>
-    </main>
 
-    <!-- TULISAN TERKAIT -->
-    <section class="py-5 border-top" style="background-color: var(--bg-ivory);">
-        <div class="container">
-            <div class="d-flex justify-content-between align-items-end mb-4">
-                <div>
-                    <h2 class="h4 fw-bold mb-0">Tulisan Terkait Lainnya</h2>
-                    <div class="section-divider mb-0"></div>
-                </div>
-                <a href="artikel.html" class="read-more-link">Semua Artikel <i class="bi bi-arrow-right"></i></a>
-            </div>
-
-            <div class="row g-4">
-                <div class="col-md-4">
-                    <article class="article-card">
-                        <div>
-                            <div class="d-flex justify-content-between align-items-center mb-3">
-                                <span class="category-tag">Zakat &amp; Ekonomi Syariah</span>
-                                <span class="text-muted small">15 Agu 2026</span>
-                            </div>
-                            <h3 class="h6 fw-bold mb-2">
-                                <a href="artikel-detail.html" class="article-title-link">
-                                    Mengenal Penyaluran Zakat Berdasarkan Jangka Waktu
-                                </a>
-                            </h3>
-                            <p class="text-muted small mb-3">
-                                Memahami penyaluran zakat kepada 8 asnaf berdasarkan skema jangka pendek dan jangka
-                                panjang.
-                            </p>
+                <!-- Sidebar -->
+                <div class="col-lg-4">
+                    <div class="article-card p-4 mb-4" style="height: auto;">
+                        <h2 class="h6 fw-bold mb-2">Tentang Penulis</h2>
+                        <p class="small text-muted mb-3">
+                            Dr. Mohan, S.E., M.E.I. — Penggiat zakat, pemerhati ekonomi syariah, dan penulis opini.
+                        </p>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="profil.html" class="btn btn-sm btn-outline-emerald">Lihat Profil</a>
+                            <a href="kontak.html" class="btn btn-sm btn-emerald">Undang</a>
                         </div>
-                        <a href="artikel-detail.html" class="read-more-link">Baca <i class="bi bi-arrow-right"></i></a>
-                    </article>
-                </div>
+                    </div>
 
-                <div class="col-md-4">
-                    <article class="article-card">
-                        <div>
-                            <div class="d-flex justify-content-between align-items-center mb-3">
-                                <span class="category-tag">Zakat &amp; Ekonomi Syariah</span>
-                                <span class="text-muted small">28 Sep 2025</span>
-                            </div>
-                            <h3 class="h6 fw-bold mb-2">
-                                <a href="artikel-detail.html" class="article-title-link">
-                                    Penyimpangan-Penyimpangan Dalam Pengelolaan Dana Zakat
-                                </a>
-                            </h3>
-                            <p class="text-muted small mb-3">
-                                Aspek-aspek krusial yang perlu dijaga agar pengelolaan dana umat tetap berada di koridor
-                                syariah.
-                            </p>
-                        </div>
-                        <a href="artikel-detail.html" class="read-more-link">Baca <i class="bi bi-arrow-right"></i></a>
-                    </article>
-                </div>
-
-                <div class="col-md-4">
-                    <article class="article-card">
-                        <div>
-                            <div class="d-flex justify-content-between align-items-center mb-3">
-                                <span class="category-tag">Zakat &amp; Ekonomi Syariah</span>
-                                <span class="text-muted small">27 Sep 2025</span>
-                            </div>
-                            <h3 class="h6 fw-bold mb-2">
-                                <a href="artikel-detail.html" class="article-title-link">
-                                    Rambu-Rambu Penyaluran Zakat
-                                </a>
-                            </h3>
-                            <p class="text-muted small mb-3">
-                                Prinsip dasar hubungan antara mustahik dan amil dalam menjaga amanah penyaluran ZIS.
-                            </p>
-                        </div>
-                        <a href="artikel-detail.html" class="read-more-link">Baca <i class="bi bi-arrow-right"></i></a>
-                    </article>
+                    <div class="article-card p-4" style="height: auto;">
+                        <h2 class="h6 fw-bold mb-3">Tulisan Lainnya</h2>
+                        <div class="d-flex flex-column gap-3 small" id="relatedArticles"></div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- FOOTER -->
+    <!-- 4. FOOTER -->
     <footer class="footer">
         <div class="container">
             <div class="row gy-4 pb-4 border-bottom border-secondary border-opacity-25">
                 <div class="col-lg-5">
                     <h5 class="font-serif fw-bold mb-3">Dr. Mohan, S.E., M.E.I.</h5>
-                    <p class="small text-light opacity-75 mb-0" style="max-width: 400px;">
+                    <p class="small text-light opacity-75 mb-3" style="max-width: 400px;">
                         Penggiat Zakat di Badan Amil Zakat Nasional (BAZNAS) dan pemerhati perkembangan masyarakat.
                         Seluruh tulisan di situs ini merupakan dokumentasi gagasan dan refleksi pribadi.
                     </p>
+                    <div class="d-flex flex-wrap gap-3 small">
+                        <a href="https://www.linkedin.com/in/mohan-60044427?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                            target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        <a href="https://youtube.com/@mohanse?si=e0pXE_lwd2gjvjng" target="_blank"
+                            rel="noopener noreferrer">YouTube</a>
+                        <a href="https://www.facebook.com/share/1AEwyXtpLZ/" target="_blank"
+                            rel="noopener noreferrer">Facebook</a>
+                        <a href="https://www.instagram.com/mohan_se?utm_source=qr&cnvx=MWZuMXU2aWlpbGh4dw=="
+                            target="_blank" rel="noopener noreferrer">Instagram</a>
+                        <a href="https://www.tiktok.com/@mohan_se?_r=1&_t=ZS-9CLniJlChyn" target="_blank"
+                            rel="noopener noreferrer">TikTok</a>
+                    </div>
                 </div>
                 <div class="col-6 col-lg-3">
                     <h5 class="fw-semibold mb-3">Navigasi</h5>
@@ -301,29 +215,97 @@
         </div>
     </footer>
 
-    <!-- Bootstrap JS -->
+    <!-- Modal Pencarian Cepat -->
+    <div class="modal fade" id="searchModal" tabindex="-1" aria-labelledby="searchModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title font-serif fw-bold" id="searchModalLabel">Cari Tulisan</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+                <div class="modal-body">
+                    <form action="artikel.html" method="GET">
+                        <div class="input-group">
+                            <input type="text" name="q" class="form-control form-control-lg"
+                                placeholder="Ketik kata kunci (misal: zakat, dakwah)..." required>
+                            <button class="btn btn-emerald" type="submit">Cari</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5.3 JS Bundle -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-    <!-- Script Tombol Bagikan & Salin Tautan -->
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const pageUrl = encodeURIComponent(window.location.href);
-            const pageTitle = encodeURIComponent(document.title);
+        const articles = {
+            'baznas-keadilan-sosial': {
+                judul: 'BAZNAS Bukan Sekadar Lembaga Penggalangan Sumbangan',
+                kategori: 'Zakat & Ekonomi Syariah',
+                meta: '• 20 Agustus 2026 • 6 menit baca',
+                tipe: 'internal',
+                paragraf: [
+                    'Pengelolaan zakat sering kali dipersepsikan secara sempit sebatas aktivitas penghimpunan dana dan penyaluran bantuan sesaat. Padahal, dalam kerangka ekonomi Islam, zakat adalah instrumen keadilan sosial sekaligus pilar ketahanan ekonomi umat.',
+                    'Lembaga amil zakat yang profesional perlu menyeimbangkan bantuan darurat bagi kelompok rentan dengan program pemberdayaan yang terukur. Pendampingan usaha, literasi keuangan, dan penguatan kapasitas mustahik menjadi kunci agar penerima manfaat dapat berdaya.',
+                    'Kepercayaan publik tumbuh dari transparansi pelaporan, ketepatan sasaran, serta konsistensi edukasi kepada masyarakat.'
+                ],
+                kutipan: 'Zakat bukan hanya ibadah individual, melainkan sistem ekonomi sosial yang bila dikelola dengan amanah, adil, dan produktif, mampu mengangkat martabat umat.'
+            },
+            'jalan-pulang-kepada-allah': {
+                judul: 'Jangan Hanya Membuat Manusia Sejahtera, Bantu Mereka Menemukan Jalan Pulang kepada Allah',
+                kategori: 'Refleksi Spiritual',
+                meta: '• 1 November 2026 • 5 menit baca',
+                tipe: 'internal',
+                paragraf: [
+                    'Kesejahteraan materi tanpa arah spiritual sering kali menyisakan kehampaan. Pendampingan umat perlu menyentuh aspek lahiriah sekaligus ketenangan batin.',
+                    'Program sosial yang matang tidak berhenti pada perbaikan angka pendapatan, melainkan juga menumbuhkan kesadaran syukur, adab, dan kedekatan kepada Sang Pencipta.'
+                ],
+                kutipan: 'Kemakmuran yang paling utuh adalah yang menuntun manusia kembali kepada fitrah dan ridha-Nya.'
+            }
+        };
 
-            document.getElementById('shareWa').href = `https://api.whatsapp.com/send?text=${pageTitle}%20-%20${pageUrl}`;
-            document.getElementById('shareFb').href = `https://www.facebook.com/sharer/sharer.php?u=${pageUrl}`;
+        const params = new URLSearchParams(window.location.search);
+        const slug = params.get('id') || 'baznas-keadilan-sosial';
+        const current = articles[slug] || articles['baznas-keadilan-sosial'];
 
-            const copyBtn = document.getElementById('copyLinkBtn');
-            copyBtn.addEventListener('click', function () {
-                navigator.clipboard.writeText(window.location.href).then(() => {
-                    const originalHtml = copyBtn.innerHTML;
-                    copyBtn.innerHTML = '<i class="bi bi-check2 me-1"></i> Tautan Disalin';
-                    setTimeout(() => {
-                        copyBtn.innerHTML = originalHtml;
-                    }, 2000);
-                });
-            });
+        document.title = `${current.judul} — Dr. Mohan, S.E., M.E.I.`;
+        document.getElementById('breadcrumbTitle').textContent = current.judul;
+        document.getElementById('articleCategory').textContent = current.kategori;
+        document.getElementById('articleMeta').textContent = current.meta;
+        document.getElementById('articleTitle').textContent = current.judul;
+
+        const bodyEl = document.getElementById('articleBody');
+        bodyEl.innerHTML = current.paragraf.map(p => `<p>${p}</p>`).join('') +
+            (current.kutipan ? `<blockquote>“${current.kutipan}”</blockquote>` : '');
+
+        const shareUrl = encodeURIComponent(window.location.href);
+        document.getElementById('shareLinkedIn').href =
+            `https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`;
+
+        document.getElementById('copyLinkBtn').addEventListener('click', async function () {
+            try {
+                await navigator.clipboard.writeText(window.location.href);
+                this.innerHTML = '<i class="bi bi-check2 me-1"></i> Tersalin';
+            } catch {
+                this.innerHTML = '<i class="bi bi-link-45deg me-1"></i> Salin Gagal';
+            }
         });
+
+        const relatedEl = document.getElementById('relatedArticles');
+        relatedEl.innerHTML = Object.entries(articles)
+            .filter(([key]) => key !== slug)
+            .map(([key, item]) => `
+                <a href="artikel-detail.html?id=${encodeURIComponent(key)}" class="article-title-link fw-semibold">
+                    ${item.judul}
+                </a>
+            `).join('');
+
+        window.addEventListener('scroll', () => {
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+            document.getElementById('readingProgress').style.width = `${Math.min(100, Math.max(0, pct))}%`;
+        }, {passive: true});
     </script>
 </body>
 

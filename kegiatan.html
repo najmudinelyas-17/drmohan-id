@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aktivitas &amp; Gagasan — Dr. Mohan, S.E., M.E.I.</title>
+    <meta name="description"
+        content="Dokumentasi kegiatan, seminar, kajian, serta kurasi berita eksternal Dr. Mohan, S.E., M.E.I.">
+
+    <!-- Bootstrap 5.3 CSS & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Global Custom CSS -->
+    <link href="assets/css/style.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- 1. NAVBAR -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Dr. Mohan, S.E., M.E.I.</a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="profil.html">Profil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="artikel.html">Tulisan &amp; Opini</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="kegiatan.html">Kegiatan</a></li>
+                    <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak &amp; Undangan</a></li>
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <button class="btn btn-sm btn-outline-secondary px-3 py-2" data-bs-toggle="modal"
+                            data-bs-target="#searchModal" title="Cari Tulisan">
+                            <i class="bi bi-search me-1"></i> Cari
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 2. PAGE HEADER -->
+    <header class="page-header">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-2 small">
+                    <li class="breadcrumb-item"><a href="index.html">Beranda</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Aktivitas &amp; Gagasan</li>
+                </ol>
+            </nav>
+            <h1 class="h2 fw-bold mb-2">Aktivitas &amp; Gagasan</h1>
+            <p class="text-muted mb-0" style="max-width: 680px;">
+                Catatan agenda internal, forum diskusi, serta berita dan liputan dari sumber eksternal dengan tampilan
+                yang seragam.
+            </p>
+        </div>
+    </header>
+
+    <!-- 3. FILTER & DAFTAR KEGIATAN HYBRID -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row g-3 align-items-center mb-4">
+                <div class="col-lg-5">
+                    <div class="input-group">
+                        <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                        <input type="text" id="activitySearch" class="form-control"
+                            placeholder="Cari kegiatan, lokasi, atau sumber berita...">
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div class="d-flex flex-wrap gap-2 justify-content-lg-end" id="typeFilterGroup">
+                        <button type="button" class="filter-pill active" data-type="all">Semua</button>
+                        <button type="button" class="filter-pill" data-type="internal">Kegiatan Mandiri</button>
+                        <button type="button" class="filter-pill" data-type="eksternal">Berita Eksternal</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2 mb-4 pb-3 border-bottom" id="topicFilterGroup">
+                <button type="button" class="filter-pill active" data-topic="all">Semua Topik</button>
+                <button type="button" class="filter-pill" data-topic="seminar">Seminar &amp; Kajian</button>
+                <button type="button" class="filter-pill" data-topic="literasi">Literasi Zakat</button>
+                <button type="button" class="filter-pill" data-topic="media">Liputan &amp; Kanal</button>
+            </div>
+
+            <div class="row g-4" id="activitiesContainer"></div>
+
+            <div id="emptyActivities" class="text-center py-5 d-none">
+                <p class="text-muted mb-3">Belum ada kegiatan atau berita yang cocok dengan filter.</p>
+                <button type="button" id="resetActivityFilter" class="btn btn-outline-emerald btn-sm">Reset
+                    Filter</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row gy-4 pb-4 border-bottom border-secondary border-opacity-25">
+                <div class="col-lg-5">
+                    <h5 class="font-serif fw-bold mb-3">Dr. Mohan, S.E., M.E.I.</h5>
+                    <p class="small text-light opacity-75 mb-3" style="max-width: 400px;">
+                        Penggiat Zakat di Badan Amil Zakat Nasional (BAZNAS) dan pemerhati perkembangan masyarakat.
+                        Seluruh tulisan di situs ini merupakan dokumentasi gagasan dan refleksi pribadi.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3 small">
+                        <a href="https://www.linkedin.com/in/mohan-60044427?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                            target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        <a href="https://youtube.com/@mohanse?si=e0pXE_lwd2gjvjng" target="_blank"
+                            rel="noopener noreferrer">YouTube</a>
+                        <a href="https://www.facebook.com/share/1AEwyXtpLZ/" target="_blank"
+                            rel="noopener noreferrer">Facebook</a>
+                        <a href="https://www.instagram.com/mohan_se?utm_source=qr&cnvx=MWZuMXU2aWlpbGh4dw=="
+                            target="_blank" rel="noopener noreferrer">Instagram</a>
+                        <a href="https://www.tiktok.com/@mohan_se?_r=1&_t=ZS-9CLniJlChyn" target="_blank"
+                            rel="noopener noreferrer">TikTok</a>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <h5 class="fw-semibold mb-3">Navigasi</h5>
+                    <ul class="list-unstyled d-flex flex-column gap-2 small">
+                        <li><a href="index.html">Beranda</a></li>
+                        <li><a href="profil.html">Profil &amp; Biografi</a></li>
+                        <li><a href="artikel.html">Tulisan &amp; Opini</a></li>
+                        <li><a href="kegiatan.html">Kegiatan</a></li>
+                        <li><a href="kontak.html">Kontak &amp; Undangan</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-4">
+                    <h5 class="fw-semibold mb-3">Kategori Kajian</h5>
+                    <ul class="list-unstyled d-flex flex-column gap-2 small">
+                        <li><a href="artikel.html?kategori=zakat-ekonomi">Zakat &amp; Ekonomi Syariah</a></li>
+                        <li><a href="artikel.html?kategori=dakwah-pemikiran">Dakwah &amp; Pemikiran Islam</a></li>
+                        <li><a href="artikel.html?kategori=refleksi-spiritual">Pengembangan Diri &amp; Spiritual</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-4 d-flex flex-wrap justify-content-between align-items-center small opacity-75">
+                <span>&copy; 2026 Dr. Mohan, S.E., M.E.I. Hak Cipta Dilindungi.</span>
+                <span>Personal Website &amp; Digital Archive</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Detail Kegiatan Internal -->
+    <div class="modal fade" id="activityModal" tabindex="-1" aria-labelledby="activityModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header border-0 pb-0">
+                    <div>
+                        <span class="category-tag d-inline-block mb-1" id="modalTopic">Kegiatan Mandiri</span>
+                        <h5 class="modal-title font-serif fw-bold" id="activityModalLabel">Detail Kegiatan</h5>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="small text-muted mb-3" id="modalMeta"></p>
+                    <p id="modalDesc" class="mb-0"></p>
+                </div>
+                <div class="modal-footer border-0 pt-0">
+                    <a href="kontak.html" class="btn btn-sm btn-outline-emerald">Ajukan Undangan Serupa</a>
+                    <button type="button" class="btn btn-sm btn-emerald" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Pencarian Cepat -->
+    <div class="modal fade" id="searchModal" tabindex="-1" aria-labelledby="searchModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title font-serif fw-bold" id="searchModalLabel">Cari Tulisan</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+                <div class="modal-body">
+                    <form action="artikel.html" method="GET">
+                        <div class="input-group">
+                            <input type="text" name="q" class="form-control form-control-lg"
+                                placeholder="Ketik kata kunci (misal: zakat, dakwah)..." required>
+                            <button class="btn btn-emerald" type="submit">Cari</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5.3 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const activities = [
+            {
+                id: 'kajian-tata-kelola-zakat',
+                judul: 'Forum Kajian Tata Kelola Zakat & Pemberdayaan Mustahik',
+                ringkasan: 'Diskusi internal mengenai penguatan literasi muzaki dan transparansi penyaluran program produktif.',
+                topik: 'literasi',
+                topikLabel: 'Literasi Zakat',
+                tanggal: '12 Nov 2026',
+                lokasi: 'Dokumentasi Internal',
+                tipe: 'internal',
+                sumberNama: 'Kegiatan Mandiri',
+                detail: 'Kegiatan ini membahas kesinambungan antara penghimpunan zakat dan pendampingan ekonomi keluarga penerima manfaat agar dampak program lebih terukur.'
+            },
+            {
+                id: 'siniar-dakwah-kontekstual',
+                judul: 'Kajian Video & Siniar Pemikiran Ekonomi Islam',
+                ringkasan: 'Tautan liputan dan rekaman diskusi yang diunggah melalui kanal YouTube resmi.',
+                topik: 'media',
+                topikLabel: 'Liputan & Kanal',
+                tanggal: '28 Okt 2026',
+                lokasi: 'YouTube (@mohanse)',
+                tipe: 'eksternal',
+                sumberNama: 'YouTube Resmi',
+                url: 'https://youtube.com/@mohanse?si=e0pXE_lwd2gjvjng'
+            },
+            {
+                id: 'seminar-keuangan-sosial',
+                judul: 'Seminar Nasional Keuangan Sosial Syariah',
+                ringkasan: 'Catatan sesi pemaparan mengenai peran filantropi Islam dalam ketahanan sosial masyarakat.',
+                topik: 'seminar',
+                topikLabel: 'Seminar & Kajian',
+                tanggal: '9 Sep 2026',
+                lokasi: 'Dokumentasi Internal',
+                tipe: 'internal',
+                sumberNama: 'Kegiatan Mandiri',
+                detail: 'Pokok bahasan mencakup sinergi lembaga zakat, akademisi, dan komunitas lokal dalam memperluas jangkauan edukasi ekonomi syariah.'
+            },
+            {
+                id: 'jejaring-profesional-linkedin',
+                judul: 'Pembaruan Profil & Publikasi Jejaring Profesional',
+                ringkasan: 'Akses langsung ke pembaruan aktivitas profesional dan diskusi lintas lembaga di LinkedIn.',
+                topik: 'media',
+                topikLabel: 'Liputan & Kanal',
+                tanggal: '1 Agu 2026',
+                lokasi: 'LinkedIn',
+                tipe: 'eksternal',
+                sumberNama: 'LinkedIn Resmi',
+                url: 'https://www.linkedin.com/in/mohan-60044427?utm_source=share_via&utm_content=profile&utm_medium=member_android'
+            }
+        ];
+
+        let activeType = 'all';
+        let activeTopic = 'all';
+        let searchQuery = '';
+
+        const container = document.getElementById('activitiesContainer');
+        const emptyEl = document.getElementById('emptyActivities');
+        const searchInput = document.getElementById('activitySearch');
+        const modalEl = document.getElementById('activityModal');
+        const activityModal = new bootstrap.Modal(modalEl);
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, m => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[m]));
+        }
+
+        function isSafeUrl(url) {
+            try {
+                const parsed = new URL(url, window.location.href);
+                return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+            } catch {
+                return false;
+            }
+        }
+
+        function syncPills() {
+            document.querySelectorAll('#typeFilterGroup .filter-pill').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.type === activeType);
+            });
+            document.querySelectorAll('#topicFilterGroup .filter-pill').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.topic === activeTopic);
+            });
+        }
+
+        function renderActivities() {
+            syncPills();
+            const list = activities.filter(item => {
+                const matchType = activeType === 'all' || item.tipe === activeType;
+                const matchTopic = activeTopic === 'all' || item.topik === activeTopic;
+                const haystack = `${item.judul} ${item.ringkasan} ${item.lokasi} ${item.sumberNama}`.toLowerCase();
+                const matchSearch = !searchQuery || haystack.includes(searchQuery);
+                return matchType && matchTopic && matchSearch;
+            });
+
+            if (!list.length) {
+                container.innerHTML = '';
+                emptyEl.classList.remove('d-none');
+                return;
+            }
+
+            emptyEl.classList.add('d-none');
+            container.innerHTML = list.map(item => {
+                const isExternal = item.tipe === 'eksternal' && isSafeUrl(item.url);
+                const badge = isExternal
+                    ? `<span class="source-badge-external"><i class="bi bi-box-arrow-up-right"></i> ${escapeHtml(item.sumberNama)}</span>`
+                    : `<span class="category-tag">Kegiatan Mandiri</span>`;
+
+                const actionHtml = isExternal
+                    ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="read-more-link">Buka Link <i class="bi bi-box-arrow-up-right"></i></a>`
+                    : `<button type="button" class="btn btn-link p-0 read-more-link" data-open-activity="${escapeHtml(item.id)}">Lihat Detail <i class="bi bi-arrow-right"></i></button>`;
+
+                const titleHtml = isExternal
+                    ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="article-title-link">${escapeHtml(item.judul)}</a>`
+                    : `<button type="button" class="btn btn-link p-0 text-start article-title-link fw-bold" data-open-activity="${escapeHtml(item.id)}">${escapeHtml(item.judul)}</button>`;
+
+                return `
+                    <div class="col-md-6">
+                        <article class="article-card">
+                            <div>
+                                <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+                                    <span class="category-tag">${escapeHtml(item.topikLabel)}</span>
+                                    <span class="text-muted small">${escapeHtml(item.tanggal)}</span>
+                                </div>
+                                <div class="mb-2">${badge}</div>
+                                <h2 class="h5 fw-bold mb-2">${titleHtml}</h2>
+                                <p class="text-muted small mb-4">${escapeHtml(item.ringkasan)}</p>
+                            </div>
+                            <div class="pt-3 border-top d-flex justify-content-between align-items-center">
+                                <span class="text-muted small"><i class="bi bi-geo-alt me-1"></i>${escapeHtml(item.lokasi)}</span>
+                                ${actionHtml}
+                            </div>
+                        </article>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        container.addEventListener('click', e => {
+            const trigger = e.target.closest('[data-open-activity]');
+            if (!trigger) return;
+            const item = activities.find(a => a.id === trigger.dataset.openActivity);
+            if (!item) return;
+
+            document.getElementById('modalTopic').textContent = item.topikLabel;
+            document.getElementById('activityModalLabel').textContent = item.judul;
+            document.getElementById('modalMeta').textContent = `${item.tanggal} • ${item.lokasi}`;
+            document.getElementById('modalDesc').textContent = item.detail || item.ringkasan;
+            activityModal.show();
+        });
+
+        document.getElementById('typeFilterGroup').addEventListener('click', e => {
+            const btn = e.target.closest('.filter-pill');
+            if (!btn) return;
+            activeType = btn.dataset.type;
+            renderActivities();
+        });
+
+        document.getElementById('topicFilterGroup').addEventListener('click', e => {
+            const btn = e.target.closest('.filter-pill');
+            if (!btn) return;
+            activeTopic = btn.dataset.topic;
+            renderActivities();
+        });
+
+        searchInput.addEventListener('input', e => {
+            searchQuery = e.target.value.trim().toLowerCase();
+            renderActivities();
+        });
+
+        document.getElementById('resetActivityFilter').addEventListener('click', () => {
+            activeType = 'all';
+            activeTopic = 'all';
+            searchQuery = '';
+            searchInput.value = '';
+            renderActivities();
+        });
+
+        renderActivities();
+    </script>
+</body>
+
+</html>

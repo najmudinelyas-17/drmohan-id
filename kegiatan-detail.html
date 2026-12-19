@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Kegiatan — Dr. Mohan, S.E., M.E.I.</title>
+    <meta name="description" content="Dokumentasi lengkap kegiatan dan agenda Dr. Mohan, S.E., M.E.I.">
+
+    <!-- Bootstrap 5.3 CSS & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Global Custom CSS -->
+    <link href="assets/css/style.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- 1. NAVBAR -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Dr. Mohan, S.E., M.E.I.</a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="profil.html">Profil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="artikel.html">Tulisan &amp; Opini</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="kegiatan.html">Kegiatan</a></li>
+                    <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak &amp; Undangan</a></li>
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <button class="btn btn-sm btn-outline-secondary px-3 py-2" data-bs-toggle="modal"
+                            data-bs-target="#searchModal" title="Cari Tulisan">
+                            <i class="bi bi-search me-1"></i> Cari
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 2. PAGE HEADER -->
+    <header class="page-header">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-3 small">
+                    <li class="breadcrumb-item"><a href="index.html">Beranda</a></li>
+                    <li class="breadcrumb-item"><a href="kegiatan.html">Kegiatan</a></li>
+                    <li class="breadcrumb-item active" aria-current="page" id="breadcrumbActivity">Detail Kegiatan</li>
+                </ol>
+            </nav>
+
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                <span class="category-tag" id="activityTopic">Literasi Zakat</span>
+                <span class="text-muted small" id="activityMeta">• 12 Nov 2026 • Dokumentasi Internal</span>
+            </div>
+
+            <h1 class="h2 fw-bold mb-2" id="activityTitle" style="max-width: 820px;">
+                Forum Kajian Tata Kelola Zakat &amp; Pemberdayaan Mustahik
+            </h1>
+        </div>
+    </header>
+
+    <!-- 3. KONTEN DETAIL KEGIATAN -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row gy-5">
+                <div class="col-lg-8">
+                    <div id="externalActivityNotice" class="alert border-0 mb-4 d-none"
+                        style="background-color: var(--accent-cream); color: var(--primary-navy);">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                            <div class="small">
+                                <strong>Liputan Eksternal:</strong> Kegiatan ini memiliki tautan sumber asli di luar
+                                situs.
+                            </div>
+                            <a id="externalActivityLink" href="#" target="_blank" rel="noopener noreferrer"
+                                class="btn btn-sm btn-emerald">
+                                Buka Sumber Asli <i class="bi bi-box-arrow-up-right ms-1"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="article-content artikel-body mx-0" id="activityBody"></div>
+
+                    <div class="mt-5 pt-4 border-top d-flex flex-wrap justify-content-between align-items-center gap-3">
+                        <a href="kegiatan.html" class="btn btn-outline-emerald btn-sm">
+                            <i class="bi bi-arrow-left me-1"></i> Kembali ke Kegiatan
+                        </a>
+                        <a href="kontak.html" class="btn btn-sm btn-emerald">
+                            Ajukan Undangan Serupa
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="article-card p-4 mb-4" style="height: auto;">
+                        <h2 class="h6 fw-bold mb-3">Ringkasan Agenda</h2>
+                        <dl class="row small mb-0 gy-2">
+                            <dt class="col-5 text-muted">Tanggal</dt>
+                            <dd class="col-7 mb-0 fw-semibold" id="metaDate">-</dd>
+                            <dt class="col-5 text-muted">Lokasi / Kanal</dt>
+                            <dd class="col-7 mb-0 fw-semibold" id="metaLocation">-</dd>
+                            <dt class="col-5 text-muted">Jenis Entri</dt>
+                            <dd class="col-7 mb-0 fw-semibold" id="metaType">-</dd>
+                        </dl>
+                    </div>
+
+                    <div class="article-card p-4" style="height: auto;">
+                        <h2 class="h6 fw-bold mb-3">Kegiatan Lainnya</h2>
+                        <div class="d-flex flex-column gap-3 small" id="otherActivities"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row gy-4 pb-4 border-bottom border-secondary border-opacity-25">
+                <div class="col-lg-5">
+                    <h5 class="font-serif fw-bold mb-3">Dr. Mohan, S.E., M.E.I.</h5>
+                    <p class="small text-light opacity-75 mb-3" style="max-width: 400px;">
+                        Penggiat Zakat di Badan Amil Zakat Nasional (BAZNAS) dan pemerhati perkembangan masyarakat.
+                        Seluruh tulisan di situs ini merupakan dokumentasi gagasan dan refleksi pribadi.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3 small">
+                        <a href="https://www.linkedin.com/in/mohan-60044427?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                            target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        <a href="https://youtube.com/@mohanse?si=e0pXE_lwd2gjvjng" target="_blank"
+                            rel="noopener noreferrer">YouTube</a>
+                        <a href="https://www.facebook.com/share/1AEwyXtpLZ/" target="_blank"
+                            rel="noopener noreferrer">Facebook</a>
+                        <a href="https://www.instagram.com/mohan_se?utm_source=qr&cnvx=MWZuMXU2aWlpbGh4dw=="
+                            target="_blank" rel="noopener noreferrer">Instagram</a>
+                        <a href="https://www.tiktok.com/@mohan_se?_r=1&_t=ZS-9CLniJlChyn" target="_blank"
+                            rel="noopener noreferrer">TikTok</a>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <h5 class="fw-semibold mb-3">Navigasi</h5>
+                    <ul class="list-unstyled d-flex flex-column gap-2 small">
+                        <li><a href="index.html">Beranda</a></li>
+                        <li><a href="profil.html">Profil &amp; Biografi</a></li>
+                        <li><a href="artikel.html">Tulisan &amp; Opini</a></li>
+                        <li><a href="kegiatan.html">Kegiatan</a></li>
+                        <li><a href="kontak.html">Kontak &amp; Undangan</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-4">
+                    <h5 class="fw-semibold mb-3">Kategori Kajian</h5>
+                    <ul class="list-unstyled d-flex flex-column gap-2 small">
+                        <li><a href="artikel.html?kategori=zakat-ekonomi">Zakat &amp; Ekonomi Syariah</a></li>
+                        <li><a href="artikel.html?kategori=dakwah-pemikiran">Dakwah &amp; Pemikiran Islam</a></li>
+                        <li><a href="artikel.html?kategori=refleksi-spiritual">Pengembangan Diri &amp; Spiritual</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-4 d-flex flex-wrap justify-content-between align-items-center small opacity-75">
+                <span>&copy; 2026 Dr. Mohan, S.E., M.E.I. Hak Cipta Dilindungi.</span>
+                <span>Personal Website &amp; Digital Archive</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Pencarian Cepat -->
+    <div class="modal fade" id="searchModal" tabindex="-1" aria-labelledby="searchModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title font-serif fw-bold" id="searchModalLabel">Cari Tulisan</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+                <div class="modal-body">
+                    <form action="artikel.html" method="GET">
+                        <div class="input-group">
+                            <input type="text" name="q" class="form-control form-control-lg"
+                                placeholder="Ketik kata kunci (misal: zakat, dakwah)..." required>
+                            <button class="btn btn-emerald" type="submit">Cari</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5.3 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const activityData = {
+            'kajian-tata-kelola-zakat': {
+                judul: 'Forum Kajian Tata Kelola Zakat & Pemberdayaan Mustahik',
+                topik: 'Literasi Zakat',
+                tanggal: '12 Nov 2026',
+                lokasi: 'Dokumentasi Internal',
+                tipe: 'internal',
+                tipeLabel: 'Kegiatan Mandiri',
+                paragraf: [
+                    'Diskusi internal mengenai penguatan literasi muzaki dan transparansi penyaluran program produktif.',
+                    'Kegiatan ini membahas kesinambungan antara penghimpunan zakat dan pendampingan ekonomi keluarga penerima manfaat agar dampak program lebih terukur.'
+                ]
+            },
+            'seminar-keuangan-sosial': {
+                judul: 'Seminar Nasional Keuangan Sosial Syariah',
+                topik: 'Seminar & Kajian',
+                tanggal: '9 Sep 2026',
+                lokasi: 'Dokumentasi Internal',
+                tipe: 'internal',
+                tipeLabel: 'Kegiatan Mandiri',
+                paragraf: [
+                    'Catatan sesi pemaparan mengenai peran filantropi Islam dalam ketahanan sosial masyarakat.',
+                    'Pokok bahasan mencakup sinergi lembaga zakat, akademisi, dan komunitas lokal dalam memperluas jangkauan edukasi ekonomi syariah.'
+                ]
+            },
+            'siniar-dakwah-kontekstual': {
+                judul: 'Kajian Video & Siniar Pemikiran Ekonomi Islam',
+                topik: 'Liputan & Kanal',
+                tanggal: '28 Okt 2026',
+                lokasi: 'YouTube (@mohanse)',
+                tipe: 'eksternal',
+                tipeLabel: 'Berita Eksternal',
+                url: 'https://youtube.com/@mohanse?si=e0pXE_lwd2gjvjng',
+                paragraf: [
+                    'Rekaman diskusi dan kajian video yang dipublikasikan melalui kanal YouTube resmi. Gunakan tombol di atas untuk membuka sumber aslinya.'
+                ]
+            }
+        };
+
+        const params = new URLSearchParams(window.location.search);
+        const slug = params.get('id') || 'kajian-tata-kelola-zakat';
+        const current = activityData[slug] || activityData['kajian-tata-kelola-zakat'];
+
+        document.title = `${current.judul} — Dr. Mohan, S.E., M.E.I.`;
+        document.getElementById('breadcrumbActivity').textContent = current.judul;
+        document.getElementById('activityTopic').textContent = current.topik;
+        document.getElementById('activityMeta').textContent = `• ${current.tanggal} • ${current.lokasi}`;
+        document.getElementById('activityTitle').textContent = current.judul;
+        document.getElementById('metaDate').textContent = current.tanggal;
+        document.getElementById('metaLocation').textContent = current.lokasi;
+        document.getElementById('metaType').textContent = current.tipeLabel;
+
+        document.getElementById('activityBody').innerHTML =
+            current.paragraf.map(p => `<p>${p}</p>`).join('');
+
+        if (current.tipe === 'eksternal' && current.url) {
+            document.getElementById('externalActivityNotice').classList.remove('d-none');
+            document.getElementById('externalActivityLink').href = current.url;
+        }
+
+        document.getElementById('otherActivities').innerHTML = Object.entries(activityData)
+            .filter(([key]) => key !== slug)
+            .map(([key, item]) => `
+                <a href="kegiatan-detail.html?id=${encodeURIComponent(key)}" class="article-title-link fw-semibold">
+                    ${item.judul}
+                </a>
+            `).join('');
+    </script>
+</body>
+
+</html>

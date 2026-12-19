@@ -17,8 +17,371 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
         rel="stylesheet">
-    <!-- Global Custom CSS -->
-    <link href="assets/css/style.css" rel="stylesheet">
+
+    <style>
+        /* ======================================================================
+           1. Design Tokens — Revised ColorHunt Blue Palette
+           ====================================================================== */
+        :root {
+            --navy-primary: #010736;
+            --navy-secondary: #0D1C42;
+            --sapphire-accent: #22396F;
+            --cream-highlight: #FCF1D0;
+            --surface-light: #F8FAFC;
+            --ink-body: #1E293B;
+            --border-subtle: #E2E8F0;
+            --font-serif: 'Lora', Georgia, serif;
+            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            color: var(--ink-body);
+            background-color: var(--surface-light);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        .font-serif,
+        h1,
+        h2,
+        h3,
+        h4,
+        h5 {
+            font-family: var(--font-serif);
+            color: var(--navy-primary);
+        }
+
+        a {
+            color: var(--sapphire-accent);
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: var(--navy-primary);
+        }
+
+        /* ======================================================================
+           2. Sticky Navbar
+           ====================================================================== */
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-subtle);
+            padding-top: 0.85rem;
+            padding-bottom: 0.85rem;
+        }
+
+        .navbar-brand {
+            font-family: var(--font-serif);
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--navy-primary) !important;
+        }
+
+        .nav-link {
+            color: var(--ink-body) !important;
+            font-weight: 500;
+            font-size: 0.92rem;
+            padding: 0.5rem 0.75rem !important;
+            border-radius: 0.5rem;
+            transition: color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--navy-primary) !important;
+            background-color: rgba(34, 57, 111, 0.08);
+            font-weight: 600;
+        }
+
+        /* ======================================================================
+           3. Buttons & Badges (Navy / Sapphire / Cream)
+           ====================================================================== */
+        .btn-navy {
+            background-color: var(--sapphire-accent);
+            border-color: var(--sapphire-accent);
+            color: #FFFFFF;
+            font-weight: 600;
+            padding: 0.65rem 1.35rem;
+            border-radius: 0.5rem;
+        }
+
+        .btn-navy:hover,
+        .btn-navy:focus {
+            background-color: var(--navy-primary);
+            border-color: var(--navy-primary);
+            color: #FFFFFF;
+        }
+
+        .btn-outline-navy {
+            background-color: transparent;
+            border-color: var(--navy-primary);
+            color: var(--navy-primary);
+            font-weight: 600;
+            padding: 0.65rem 1.35rem;
+            border-radius: 0.5rem;
+        }
+
+        .btn-outline-navy:hover,
+        .btn-outline-navy:focus {
+            background-color: var(--navy-primary);
+            border-color: var(--navy-primary);
+            color: #FFFFFF;
+        }
+
+        .btn-cream {
+            background-color: var(--cream-highlight);
+            border-color: var(--cream-highlight);
+            color: var(--navy-primary);
+            font-weight: 600;
+            padding: 0.65rem 1.35rem;
+            border-radius: 0.5rem;
+        }
+
+        .btn-cream:hover {
+            background-color: #F3E2B1;
+            border-color: #F3E2B1;
+            color: var(--navy-primary);
+        }
+
+        .badge-source-internal {
+            background-color: rgba(34, 57, 111, 0.1);
+            color: var(--navy-primary);
+            border: 1px solid rgba(34, 57, 111, 0.22);
+            font-weight: 600;
+        }
+
+        .badge-source-external {
+            background-color: var(--cream-highlight);
+            color: var(--navy-primary);
+            border: 1px solid #E5CE8E;
+            font-weight: 600;
+        }
+
+        /* ======================================================================
+           4. Hero Section
+           ====================================================================== */
+        .hero-section {
+            background-color: var(--navy-secondary);
+            color: #FFFFFF;
+            padding: 4.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background-color: rgba(252, 241, 208, 0.14);
+            color: var(--cream-highlight);
+            border: 1px solid rgba(252, 241, 208, 0.35);
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            padding: 0.4rem 0.9rem;
+            border-radius: 999px;
+        }
+
+        .hero-title {
+            color: #FFFFFF;
+            font-size: clamp(2.1rem, 4vw, 3.05rem);
+            font-weight: 700;
+            line-height: 1.15;
+        }
+
+        .hero-lead {
+            color: rgba(255, 255, 255, 0.86);
+            font-size: 1.08rem;
+            max-width: 600px;
+        }
+
+        .hero-photo-wrapper {
+            background-color: var(--navy-primary);
+            border: 1px solid rgba(252, 241, 208, 0.3);
+            border-radius: 1rem;
+            overflow: hidden;
+            max-width: 420px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+        }
+
+        .hero-photo {
+            width: 100%;
+            height: 440px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .portrait-fallback {
+            width: 100%;
+            height: 440px;
+            display: none;
+        }
+
+        .hero-photo-wrapper.is-fallback .hero-photo {
+            display: none;
+        }
+
+        .hero-photo-wrapper.is-fallback .portrait-fallback {
+            display: block;
+        }
+
+        /* ======================================================================
+           5. Pillars, Articles & Quote Sections
+           ====================================================================== */
+        .section-divider {
+            width: 56px;
+            height: 3px;
+            background-color: var(--sapphire-accent);
+            border-radius: 999px;
+            margin-top: 0.65rem;
+            margin-bottom: 1rem;
+        }
+
+        .pillar-card,
+        .article-card,
+        .editorial-panel {
+            background-color: #FFFFFF;
+            border: 1px solid var(--border-subtle);
+            border-radius: 0.85rem;
+            padding: 1.65rem;
+            height: 100%;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .pillar-card:hover,
+        .article-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--sapphire-accent);
+        }
+
+        .pillar-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 0.65rem;
+            background-color: rgba(13, 28, 66, 0.08);
+            color: var(--navy-primary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .articles-section {
+            background-color: #FFFFFF;
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .featured-article {
+            background-color: var(--surface-light);
+            border: 1px solid var(--border-subtle);
+            border-left: 4px solid var(--navy-primary);
+            border-radius: 0.85rem;
+            padding: 1.75rem;
+        }
+
+        .category-tag {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--sapphire-accent);
+            background-color: rgba(34, 57, 111, 0.08);
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+        }
+
+        .article-title-link {
+            color: var(--navy-primary);
+        }
+
+        .article-title-link:hover {
+            color: var(--sapphire-accent);
+        }
+
+        .read-more-link {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--sapphire-accent);
+        }
+
+        .quote-section {
+            background-color: var(--cream-highlight);
+            color: var(--navy-primary);
+            padding: 4rem 0;
+            border-top: 1px solid rgba(1, 7, 54, 0.08);
+            border-bottom: 1px solid rgba(1, 7, 54, 0.08);
+        }
+
+        .quote-text {
+            font-family: var(--font-serif);
+            font-size: clamp(1.3rem, 2.4vw, 1.85rem);
+            font-style: italic;
+            line-height: 1.55;
+            color: var(--navy-primary);
+        }
+
+        .quote-author {
+            color: var(--navy-secondary);
+        }
+
+        /* ======================================================================
+           6. Multi-View Switching & Footer
+           ====================================================================== */
+        .view-section {
+            display: none;
+        }
+
+        .view-section.is-active {
+            display: block;
+        }
+
+        .footer {
+            background-color: var(--navy-primary);
+            color: #FFFFFF;
+            padding: 3.5rem 0 2.25rem;
+        }
+
+        .footer a {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .footer a:hover {
+            color: var(--cream-highlight);
+        }
+
+        .social-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.35rem 0.7rem;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            font-size: 0.82rem;
+            color: #FFFFFF !important;
+        }
+
+        .social-pill:hover {
+            border-color: var(--cream-highlight);
+            color: var(--cream-highlight) !important;
+        }
+
+        .filter-pill.active {
+            background-color: var(--navy-primary) !important;
+            border-color: var(--navy-primary) !important;
+            color: #FFFFFF !important;
+        }
+
+        .page-header-sub {
+            background-color: #FFFFFF;
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 2.25rem 0 1.75rem;
+        }
+    </style>
 </head>
 
 <body>
@@ -26,7 +389,7 @@
     <!-- 1. NAVBAR -->
     <nav class="navbar navbar-expand-lg sticky-top">
         <div class="container">
-            <a class="navbar-brand" href="index.html">Dr. Mohan, S.E., M.E.I.</a>
+            <a class="navbar-brand" href="#beranda" data-view="beranda">Dr. Mohan, S.E., M.E.I.</a>
             <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
                 aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
@@ -34,14 +397,21 @@
 
             <div class="collapse navbar-collapse" id="mainNav">
                 <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
-                    <li class="nav-item"><a class="nav-link active" href="index.html">Beranda</a></li>
-                    <li class="nav-item"><a class="nav-link" href="profil.html">Profil</a></li>
-                    <li class="nav-item"><a class="nav-link" href="artikel.html">Tulisan &amp; Opini</a></li>
-                    <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak &amp; Undangan</a></li>
-                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
-                        <button class="btn btn-sm btn-outline-secondary px-3 py-2" data-bs-toggle="modal"
+                    <li class="nav-item"><a class="nav-link active" href="#beranda" data-view="beranda">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#profil" data-view="profil">Profil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#tulisan" data-view="tulisan">Tulisan &amp; Opini</a>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="#aktivitas" data-view="aktivitas">Kegiatan</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#kontak" data-view="kontak">Kontak &amp; Undangan</a>
+                    </li>
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0 d-flex gap-2">
+                        <button type="button" class="btn btn-sm btn-outline-navy px-3 py-2" data-bs-toggle="modal"
                             data-bs-target="#searchModal" title="Cari Tulisan">
                             <i class="bi bi-search me-1"></i> Cari
+                        </button>
+                        <button type="button" class="btn btn-sm btn-navy px-3 py-2" data-bs-toggle="offcanvas"
+                            data-bs-target="#cmsOffcanvas" title="Kelola Konten Hybrid">
+                            <i class="bi bi-sliders me-1"></i> CMS
                         </button>
                     </li>
                 </ul>
@@ -49,290 +419,547 @@
         </div>
     </nav>
 
-    <!-- 2. HERO SECTION -->
-    <header class="hero-section">
-        <div class="container">
-            <div class="row align-items-center gy-5">
-                <div class="col-lg-7">
-                    <span class="hero-badge mb-3">
-                        Penggiat Zakat &amp; Pemerhati Ekonomi Syariah
-                    </span>
-                    <h1 class="hero-title mb-3">
-                        Dr. Mohan, S.E., M.E.I.
-                    </h1>
-                    <p class="lead text-secondary mb-4" style="font-size: 1.12rem; max-width: 600px;">
-                        Ruang berbagi gagasan, kajian tata kelola dana umat, dakwah kontekstual, dan refleksi
-                        pengembangan masyarakat demi mewujudkan kesejahteraan yang berkeadilan serta bermakna spiritual.
-                    </p>
-                    <div class="d-flex flex-wrap gap-3">
-                        <a href="#tulisan-terbaru" class="btn btn-emerald">
-                            <i class="bi bi-journal-text me-2"></i>Baca Tulisan Terbaru
-                        </a>
-                        <a href="kontak.html" class="btn btn-outline-emerald">
-                            <i class="bi bi-envelope me-2"></i>Undang / Hubungi
-                        </a>
+    <!-- ======================================================================
+         VIEW 1: BERANDA (Preserving Exact 6-Section Editorial Structure)
+         ====================================================================== -->
+    <div id="view-beranda" class="view-section is-active">
+        <!-- 2. HERO SECTION -->
+        <header class="hero-section">
+            <div class="container">
+                <div class="row align-items-center gy-5">
+                    <div class="col-lg-7">
+                        <span class="hero-badge mb-3">
+                            Penggiat Zakat &amp; Pemerhati Ekonomi Syariah
+                        </span>
+                        <h1 class="hero-title mb-3">
+                            Dr. Mohan, S.E., M.E.I.
+                        </h1>
+                        <p class="lead hero-lead mb-4">
+                            Ruang berbagi gagasan, kajian tata kelola dana umat, dakwah kontekstual, dan refleksi
+                            pengembangan masyarakat demi mewujudkan kesejahteraan yang berkeadilan serta bermakna
+                            spiritual.
+                        </p>
+                        <div class="d-flex flex-wrap gap-3">
+                            <a href="#tulisan-terbaru" class="btn btn-cream">
+                                <i class="bi bi-journal-text me-2"></i>Baca Tulisan Terbaru
+                            </a>
+                            <a href="#kontak" data-view="kontak" class="btn btn-outline-light">
+                                <i class="bi bi-envelope me-2"></i>Undang / Hubungi
+                            </a>
+                        </div>
                     </div>
-                </div>
 
-                <div class="col-lg-5">
-                    <div class="hero-photo-wrapper">
-                        <img src="https://placehold.co/480x600/0F4C3A/FFFFFF?text=Foto+Resmi%0ADr.+Mohan"
-                            alt="Dr. Mohan, S.E., M.E.I." class="hero-photo">
+                    <div class="col-lg-5">
+                        <div class="hero-photo-wrapper" id="heroPhotoFrame">
+                            <img src="https://placehold.co/480x600/010736/FCF1D0?text=Foto+Resmi%0ADr.+Mohan"
+                                alt="Dr. Mohan, S.E., M.E.I." class="hero-photo" id="heroPortraitImg">
+                            <svg class="portrait-fallback" viewBox="0 0 480 600" role="img"
+                                aria-label="Bingkai monogram Dr. Mohan, S.E., M.E.I.">
+                                <rect width="480" height="600" fill="#010736"></rect>
+                                <rect x="28" y="28" width="424" height="544" rx="16" fill="none" stroke="#FCF1D0"
+                                    stroke-opacity="0.45" stroke-width="2"></rect>
+                                <circle cx="240" cy="245" r="96" fill="#0D1C42" stroke="#FCF1D0" stroke-width="2.5">
+                                </circle>
+                                <text x="240" y="268" text-anchor="middle" fill="#FCF1D0"
+                                    font-family="Lora, Georgia, serif" font-size="68" font-weight="700">DM</text>
+                                <text x="240" y="405" text-anchor="middle" fill="#FFFFFF"
+                                    font-family="Lora, Georgia, serif" font-size="26" font-weight="700">Dr. Mohan, S.E.,
+                                    M.E.I.</text>
+                                <text x="240" y="440" text-anchor="middle" fill="#FCF1D0" font-size="15">Foto Resmi Siap
+                                    Diperbarui</text>
+                            </svg>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </header>
+        </header>
 
-    <!-- 3. PILAR PEMIKIRAN (3 KATEGORI UTAMA) -->
-    <section class="py-5 my-3">
-        <div class="container">
-            <div class="row mb-4">
-                <div class="col-lg-7">
-                    <h2 class="h3 fw-bold mb-0">Fokus Kajian &amp; Pemikiran</h2>
-                    <div class="section-divider"></div>
-                    <p class="text-muted">
-                        Tiga pilar utama yang menjadi ruang diskursus dan kontribusi pemikiran dalam berbagai tulisan
-                        maupun forum kajian.
-                    </p>
+        <!-- 3. PILAR PEMIKIRAN (3 KATEGORI UTAMA) -->
+        <section class="py-5 my-3">
+            <div class="container">
+                <div class="row mb-4">
+                    <div class="col-lg-7">
+                        <h2 class="h3 fw-bold mb-0">Fokus Kajian &amp; Pemikiran</h2>
+                        <div class="section-divider"></div>
+                        <p class="text-muted">
+                            Tiga pilar utama yang menjadi ruang diskursus dan kontribusi pemikiran dalam berbagai
+                            tulisan
+                            maupun forum kajian.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="pillar-card d-flex flex-column">
+                            <div class="pillar-icon">
+                                <i class="bi bi-bank"></i>
+                            </div>
+                            <h3 class="h5 fw-bold mb-2">Zakat &amp; Ekonomi Syariah</h3>
+                            <p class="text-muted small mb-3 flex-grow-1">
+                                Analisis tata kelola kelembagaan zakat, rambu-rambu penyaluran kepada mustahik, serta
+                                penguatan zakat sebagai instrumen keadilan sosial dan ketahanan ekonomi umat.
+                            </p>
+                            <a href="#tulisan" data-filter-category="Zakat & Ekonomi Syariah" class="read-more-link">
+                                Lihat Artikel <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="pillar-card d-flex flex-column">
+                            <div class="pillar-icon">
+                                <i class="bi bi-book"></i>
+                            </div>
+                            <h3 class="h5 fw-bold mb-2">Dakwah &amp; Pemikiran Islam</h3>
+                            <p class="text-muted small mb-3 flex-grow-1">
+                                Kajian metodologi dan segmentasi dakwah para ulama mazhab, tadabur ayat-ayat sosial
+                                Al-Qur'an, serta pendekatan dakwah yang mencerahkan dan membumi.
+                            </p>
+                            <a href="#tulisan" data-filter-category="Dakwah & Pemikiran Islam" class="read-more-link">
+                                Lihat Artikel <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="pillar-card d-flex flex-column">
+                            <div class="pillar-icon">
+                                <i class="bi bi-compass"></i>
+                            </div>
+                            <h3 class="h5 fw-bold mb-2">Refleksi Diri &amp; Spiritual</h3>
+                            <p class="text-muted small mb-3 flex-grow-1">
+                                Catatan muhasabah mengenai manajemen hati, mengendalikan keinginan duniawi, menjaga
+                                produktivitas diri, dan menyelaraskan kesuksesan dengan petunjuk Ilahi.
+                            </p>
+                            <a href="#tulisan" data-filter-category="Refleksi Diri & Spiritual" class="read-more-link">
+                                Lihat Artikel <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </div>
+        </section>
 
-            <div class="row g-4">
-                <!-- Pilar 1 -->
-                <div class="col-md-4">
-                    <div class="pillar-card">
-                        <div class="pillar-icon">
-                            <i class="bi bi-bank"></i>
-                        </div>
-                        <h3 class="h5 fw-bold mb-2">Zakat &amp; Ekonomi Syariah</h3>
-                        <p class="text-muted small mb-3">
-                            Analisis tata kelola kelembagaan zakat, rambu-rambu penyaluran kepada mustahik, serta
-                            penguatan zakat sebagai instrumen keadilan sosial dan ketahanan ekonomi umat.
-                        </p>
-                        <a href="artikel.html?kategori=zakat-ekonomi" class="read-more-link">
-                            Lihat Artikel <i class="bi bi-arrow-right"></i>
-                        </a>
+        <!-- 4. TULISAN PILIHAN & TERBARU -->
+        <section id="tulisan-terbaru" class="articles-section py-5">
+            <div class="container py-2">
+                <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-3">
+                    <div>
+                        <h2 class="h3 fw-bold mb-0">Tulisan &amp; Opini Terbaru</h2>
+                        <div class="section-divider mb-0"></div>
                     </div>
+                    <a href="#tulisan" data-view="tulisan" class="btn btn-sm btn-outline-navy">
+                        Arsip Semua Tulisan <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
                 </div>
 
-                <!-- Pilar 2 -->
-                <div class="col-md-4">
-                    <div class="pillar-card">
-                        <div class="pillar-icon">
-                            <i class="bi bi-book"></i>
-                        </div>
-                        <h3 class="h5 fw-bold mb-2">Dakwah &amp; Pemikiran Islam</h3>
-                        <p class="text-muted small mb-3">
-                            Kajian metodologi dan segmentasi dakwah para ulama mazhab, tadabur ayat-ayat sosial
-                            Al-Qur'an, serta pendekatan dakwah yang mencerahkan dan membumi.
+                <div id="berandaFeaturedContainer" class="mb-4"></div>
+                <div id="berandaRecentGrid" class="row g-4"></div>
+            </div>
+        </section>
+
+        <!-- 5. KUTIPAN PILIHAN (QUOTE) -->
+        <section class="quote-section text-center">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-9">
+                        <i class="bi bi-quote display-4 opacity-75" style="color: var(--sapphire-accent);"></i>
+                        <blockquote class="quote-text my-3">
+                            &ldquo;Zakat bukan hanya ibadah individual, melainkan sistem ekonomi sosial yang bila
+                            dikelola dengan
+                            amanah, adil, dan produktif, mampu mengangkat martabat umat.&rdquo;
+                        </blockquote>
+                        <p class="quote-author fw-semibold mb-0 mt-3">
+                            &mdash; Dr. Mohan, S.E., M.E.I.
                         </p>
-                        <a href="artikel.html?kategori=dakwah-pemikiran" class="read-more-link">
-                            Lihat Artikel <i class="bi bi-arrow-right"></i>
-                        </a>
                     </div>
                 </div>
+            </div>
+        </section>
+    </div>
 
-                <!-- Pilar 3 -->
-                <div class="col-md-4">
-                    <div class="pillar-card">
-                        <div class="pillar-icon">
-                            <i class="bi bi-compass"></i>
-                        </div>
-                        <h3 class="h5 fw-bold mb-2">Refleksi Diri &amp; Spiritual</h3>
-                        <p class="text-muted small mb-3">
-                            Catatan muhasabah mengenai manajemen hati, mengendalikan keinginan duniawi, menjaga
-                            produktivitas diri, dan menyelaraskan kesuksesan dengan petunjuk Ilahi.
+    <!-- ======================================================================
+         VIEW 2: PROFIL
+         ====================================================================== -->
+    <section id="view-profil" class="view-section py-5">
+        <div class="container">
+            <div class="row g-4 align-items-start">
+                <div class="col-lg-4">
+                    <div class="editorial-panel">
+                        <span class="category-tag d-inline-block mb-2">Profil Akademik</span>
+                        <h1 class="h3 fw-bold mb-2">Dr. Mohan, S.E., M.E.I.</h1>
+                        <p class="text-muted small mb-4">
+                            Penggiat zakat, pemerhati ekonomi syariah, dan penulis opini keislaman moderat.
                         </p>
-                        <a href="artikel.html?kategori=refleksi-spiritual" class="read-more-link">
-                            Lihat Artikel <i class="bi bi-arrow-right"></i>
-                        </a>
+                        <div class="d-grid gap-2">
+                            <a href="https://www.linkedin.com/in/mohan-60044427?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android"
+                                target="_blank" rel="noopener noreferrer" class="btn btn-navy">
+                                <i class="bi bi-linkedin me-2"></i>Profil LinkedIn Resmi
+                            </a>
+                            <a href="#kontak" data-view="kontak" class="btn btn-outline-navy">
+                                Undang Narasumber
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-8">
+                    <div class="editorial-panel mb-4">
+                        <h2 class="h4 fw-bold mb-3">Biografi &amp; Ringkasan CV</h2>
+                        <p class="mb-2">
+                            Aktif dalam literasi tata kelola zakat, penguatan kelembagaan ekonomi umat, serta
+                            penyampaian
+                            gagasan dakwah yang kontekstual. Arsip tulisan sebelumnya dimigrasikan dari
+                            <em>mohan-sukses.blogspot.com</em> ke arsitektur editorial yang lebih terstruktur.
+                        </p>
+                        <p class="text-muted small mb-0">
+                            Dokumen CV terbaru dan foto studio resmi siap dimutakhirkan pada tahap finalisasi produksi.
+                        </p>
+                    </div>
+                    <div class="editorial-panel">
+                        <h2 class="h4 fw-bold mb-3">Riwayat Pendidikan (S1–S3)</h2>
+                        <div class="pb-3 mb-3 border-bottom">
+                            <strong>Strata 3 (S3) &mdash; Doktor</strong>
+                            <div class="text-muted small">Kajian Ekonomi Syariah &amp; Tata Kelola Sosial.</div>
+                        </div>
+                        <div class="pb-3 mb-3 border-bottom">
+                            <strong>Strata 2 (S2) &mdash; Magister Ekonomi Islam (M.E.I.)</strong>
+                            <div class="text-muted small">Keuangan dan kelembagaan Islam.</div>
+                        </div>
+                        <div>
+                            <strong>Strata 1 (S1) &mdash; Sarjana Ekonomi (S.E.)</strong>
+                            <div class="text-muted small">Ekonomi dan manajemen.</div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 4. TULISAN PILIHAN & TERBARU -->
-    <section id="tulisan-terbaru" class="articles-section py-5">
-        <div class="container py-2">
+    <!-- ======================================================================
+         VIEW 3: TULISAN & OPINI (Hybrid Internal + External)
+         ====================================================================== -->
+    <section id="view-tulisan" class="view-section py-5">
+        <div class="container">
             <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-3">
                 <div>
-                    <h2 class="h3 fw-bold mb-0">Tulisan &amp; Opini Terbaru</h2>
+                    <h1 class="h3 fw-bold mb-0">Tulisan &amp; Opini</h1>
                     <div class="section-divider mb-0"></div>
-                </div>
-                <a href="artikel.html" class="btn btn-sm btn-outline-emerald">
-                    Arsip Semua Tulisan <i class="bi bi-arrow-right ms-1"></i>
-                </a>
-            </div>
-
-            <!-- Featured Article -->
-            <article class="featured-article mb-4">
-                <div class="row align-items-center gy-3">
-                    <div class="col-lg-9">
-                        <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
-                            <span class="badge bg-warning text-dark fw-semibold">Tulisan Pilihan</span>
-                            <a href="artikel.html?kategori=zakat-ekonomi" class="category-tag">Zakat &amp; Ekonomi
-                                Syariah</a>
-                            <span class="text-muted small">• 20 Agustus 2026 • 6 menit baca</span>
-                        </div>
-                        <h3 class="h4 fw-bold mb-2">
-                            <a href="artikel-detail.html" class="article-title-link">
-                                BAZNAS Bukan Sekadar Lembaga Penggalangan Sumbangan
-                            </a>
-                        </h3>
-                        <p class="text-muted mb-0">
-                            Membangun kesadaran ibadah harta, keadilan sosial, dan ketahanan nasional. Pengelolaan zakat
-                            yang amanah dan terstruktur melampaui aktivitas karitatif sesaat menuju pemberdayaan umat
-                            berkelanjutan.
-                        </p>
-                    </div>
-                    <div class="col-lg-3 text-lg-end">
-                        <a href="artikel-detail.html" class="btn btn-emerald">
-                            Baca Selengkapnya
-                        </a>
-                    </div>
-                </div>
-            </article>
-
-            <!-- Grid 3 Artikel Terbaru -->
-            <div class="row g-4">
-                <!-- Artikel 1 -->
-                <div class="col-md-4">
-                    <article class="article-card">
-                        <div>
-                            <div class="d-flex justify-content-between align-items-center mb-3">
-                                <a href="artikel.html?kategori=refleksi-spiritual" class="category-tag">Refleksi
-                                    Spiritual</a>
-                                <span class="text-muted small">1 Nov 2026</span>
-                            </div>
-                            <h3 class="h5 fw-bold mb-2">
-                                <a href="artikel-detail.html" class="article-title-link">
-                                    Jangan Hanya Membuat Manusia Sejahtera, Bantu Mereka Menemukan Jalan Pulang kepada
-                                    Allah
-                                </a>
-                            </h3>
-                            <p class="text-muted small mb-4">
-                                Kesejahteraan materi tanpa arah spiritual sering kali menyisakan kehampaan. Pendampingan
-                                umat perlu menyentuh aspek lahiriah sekaligus ketenangan batin.
-                            </p>
-                        </div>
-                        <div class="pt-3 border-top d-flex justify-content-between align-items-center">
-                            <span class="text-muted small"><i class="bi bi-clock me-1"></i>5 menit baca</span>
-                            <a href="artikel-detail.html" class="read-more-link">Baca <i
-                                    class="bi bi-arrow-right"></i></a>
-                        </div>
-                    </article>
-                </div>
-
-                <!-- Artikel 2 -->
-                <div class="col-md-4">
-                    <article class="article-card">
-                        <div>
-                            <div class="d-flex justify-content-between align-items-center mb-3">
-                                <a href="artikel.html?kategori=refleksi-spiritual" class="category-tag">Refleksi
-                                    Spiritual</a>
-                                <span class="text-muted small">29 Okt 2026</span>
-                            </div>
-                            <h3 class="h5 fw-bold mb-2">
-                                <a href="artikel-detail.html" class="article-title-link">
-                                    Jangan Diperbudak Keinginan, Belajarlah Mensyukuri Takaran Kehidupan
-                                </a>
-                            </h3>
-                            <p class="text-muted small mb-4">
-                                Hidup akan terasa jauh lebih tenang ketika kita mulai membedakan antara kebutuhan hakiki
-                                dan dorongan keinginan yang tidak berujung.
-                            </p>
-                        </div>
-                        <div class="pt-3 border-top d-flex justify-content-between align-items-center">
-                            <span class="text-muted small"><i class="bi bi-clock me-1"></i>4 menit baca</span>
-                            <a href="artikel-detail.html" class="read-more-link">Baca <i
-                                    class="bi bi-arrow-right"></i></a>
-                        </div>
-                    </article>
-                </div>
-
-                <!-- Artikel 3 -->
-                <div class="col-md-4">
-                    <article class="article-card">
-                        <div>
-                            <div class="d-flex justify-content-between align-items-center mb-3">
-                                <a href="artikel.html?kategori=dakwah-pemikiran" class="category-tag">Dakwah &amp;
-                                    Pemikiran</a>
-                                <span class="text-muted small">4 Apr 2026</span>
-                            </div>
-                            <h3 class="h5 fw-bold mb-2">
-                                <a href="artikel-detail.html" class="article-title-link">
-                                    Karakteristik dan Segmentasi Dakwah 4 Imam Mazhab
-                                </a>
-                            </h3>
-                            <p class="text-muted small mb-4">
-                                Memahami pendekatan rasional, tradisional, hingga kontekstual dari empat imam mazhab
-                                sebagai inspirasi strategi dakwah yang bijaksana.
-                            </p>
-                        </div>
-                        <div class="pt-3 border-top d-flex justify-content-between align-items-center">
-                            <span class="text-muted small"><i class="bi bi-clock me-1"></i>7 menit baca</span>
-                            <a href="artikel-detail.html" class="read-more-link">Baca <i
-                                    class="bi bi-arrow-right"></i></a>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 5. KUTIPAN PILIHAN (QUOTE) -->
-    <section class="quote-section text-center">
-        <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-lg-9">
-                    <i class="bi bi-quote display-4 text-warning opacity-75"></i>
-                    <blockquote class="quote-text my-3">
-                        “Zakat bukan hanya ibadah individual, melainkan sistem ekonomi sosial yang bila dikelola dengan
-                        amanah, adil, dan produktif, mampu mengangkat martabat umat.”
-                    </blockquote>
-                    <p class="quote-author fw-semibold mb-0 mt-3">
-                        — Dr. Mohan, S.E., M.E.I.
+                    <p class="text-muted small mb-0">
+                        Artikel mandiri dibuka di pembaca internal; artikel kurasi eksternal langsung membuka tautan
+                        sumber asli di tab baru.
                     </p>
                 </div>
+                <button type="button" class="btn btn-sm btn-navy" data-bs-toggle="offcanvas"
+                    data-bs-target="#cmsOffcanvas">
+                    <i class="bi bi-plus-lg me-1"></i>Tambah Tulisan / Link
+                </button>
+            </div>
+
+            <div class="editorial-panel mb-4">
+                <div class="row g-3 align-items-end">
+                    <div class="col-md-6">
+                        <label for="archiveSearchInput" class="form-label fw-semibold small">Pencarian Kata
+                            Kunci</label>
+                        <input type="search" id="archiveSearchInput" class="form-control"
+                            placeholder="Cari judul, topik, atau ringkasan...">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold small d-block">Filter Sumber &amp; Kategori</label>
+                        <div class="d-flex flex-wrap gap-2" id="archiveSourceFilters">
+                            <button type="button" class="btn btn-sm btn-outline-navy filter-pill active"
+                                data-source="Semua">Semua</button>
+                            <button type="button" class="btn btn-sm btn-outline-navy filter-pill"
+                                data-source="internal">Internal</button>
+                            <button type="button" class="btn btn-sm btn-outline-navy filter-pill"
+                                data-source="eksternal">Eksternal</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="d-flex flex-wrap gap-2 mt-3 pt-3 border-top" id="archiveCategoryFilters">
+                    <button type="button" class="btn btn-sm btn-outline-secondary filter-pill active"
+                        data-category="Semua">Semua Kategori</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary filter-pill"
+                        data-category="Zakat & Ekonomi Syariah">Zakat &amp; Ekonomi Syariah</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary filter-pill"
+                        data-category="Dakwah & Pemikiran Islam">Dakwah &amp; Pemikiran Islam</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary filter-pill"
+                        data-category="Refleksi Diri & Spiritual">Refleksi Diri &amp; Spiritual</button>
+                </div>
+            </div>
+
+            <div id="archiveArticlesGrid" class="row g-4"></div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 4: AKTIVITAS & GAGASAN (Hybrid Internal + External News)
+         ====================================================================== -->
+    <section id="view-aktivitas" class="view-section py-5">
+        <div class="container">
+            <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-3">
+                <div>
+                    <h1 class="h3 fw-bold mb-0">Aktivitas &amp; Gagasan</h1>
+                    <div class="section-divider mb-0"></div>
+                    <p class="text-muted small mb-0">
+                        Kegiatan mandiri dan liputan berita eksternal dalam satu tata kartu yang seragam.
+                    </p>
+                </div>
+                <div class="d-flex flex-wrap gap-2" id="activitySourceFilters">
+                    <button type="button" class="btn btn-sm btn-outline-navy filter-pill active"
+                        data-act-source="Semua">Semua</button>
+                    <button type="button" class="btn btn-sm btn-outline-navy filter-pill"
+                        data-act-source="internal">Kegiatan Mandiri</button>
+                    <button type="button" class="btn btn-sm btn-outline-navy filter-pill"
+                        data-act-source="eksternal">Berita Eksternal</button>
+                </div>
+            </div>
+
+            <div id="activitiesGrid" class="row g-4"></div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 4B: DETAIL KEGIATAN (Dedicated View for Internal & External Records)
+         ====================================================================== -->
+    <section id="view-detail-kegiatan" class="view-section">
+        <header class="page-header-sub">
+            <div class="container">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-2 small">
+                        <li class="breadcrumb-item"><a href="#beranda" data-view="beranda">Beranda</a></li>
+                        <li class="breadcrumb-item"><a href="#aktivitas" data-view="aktivitas">Kegiatan</a></li>
+                        <li class="breadcrumb-item active" aria-current="page" id="activityDetailBreadcrumb">Detail
+                            Kegiatan</li>
+                    </ol>
+                </nav>
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                    <span class="category-tag" id="activityDetailCategory">Zakat &amp; Ekonomi Syariah</span>
+                    <span class="text-muted small" id="activityDetailMeta"></span>
+                </div>
+                <h1 class="h2 fw-bold mb-0" id="activityDetailTitle">Detail Kegiatan</h1>
+            </div>
+        </header>
+
+        <div class="container py-5">
+            <div class="row g-4 align-items-start">
+                <div class="col-lg-8">
+                    <div class="editorial-panel">
+                        <div id="activityDetailExternalNotice" class="alert d-none mb-4"
+                            style="background-color: var(--cream-highlight); color: var(--navy-primary);">
+                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                <span class="small"><strong>Liputan Eksternal:</strong> Tersedia tautan sumber asli di
+                                    luar situs.</span>
+                                <a id="activityDetailExternalLink" href="#" target="_blank" rel="noopener noreferrer"
+                                    class="btn btn-sm btn-navy">Buka Sumber Asli <i
+                                        class="bi bi-box-arrow-up-right ms-1"></i></a>
+                            </div>
+                        </div>
+                        <div id="activityDetailBody" style="line-height: 1.85;"></div>
+                        <div
+                            class="mt-4 pt-3 border-top d-flex flex-wrap justify-content-between align-items-center gap-2">
+                            <a href="#aktivitas" data-view="aktivitas" class="btn btn-sm btn-outline-navy">
+                                <i class="bi bi-arrow-left me-1"></i>Kembali ke Kegiatan
+                            </a>
+                            <a href="#kontak" data-view="kontak" class="btn btn-sm btn-navy">Ajukan Undangan Serupa</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="editorial-panel mb-4">
+                        <h2 class="h6 fw-bold mb-3">Ringkasan Agenda</h2>
+                        <dl class="row small mb-0 gy-2">
+                            <dt class="col-5 text-muted">Tanggal</dt>
+                            <dd class="col-7 mb-0 fw-semibold" id="activityMetaDate">-</dd>
+                            <dt class="col-5 text-muted">Lokasi / Kanal</dt>
+                            <dd class="col-7 mb-0 fw-semibold" id="activityMetaLocation">-</dd>
+                            <dt class="col-5 text-muted">Jenis Entri</dt>
+                            <dd class="col-7 mb-0 fw-semibold" id="activityMetaType">-</dd>
+                        </dl>
+                    </div>
+                    <div class="editorial-panel">
+                        <h2 class="h6 fw-bold mb-3">Kegiatan Lainnya</h2>
+                        <div id="relatedActivitiesList" class="d-flex flex-column gap-2 small"></div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- 6. FOOTER -->
+    <!-- ======================================================================
+         VIEW 3B: DETAIL TULISAN (Dedicated View for Internal Articles)
+         ====================================================================== -->
+    <section id="view-detail-tulisan" class="view-section">
+        <header class="page-header-sub">
+            <div class="container">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-2 small">
+                        <li class="breadcrumb-item"><a href="#beranda" data-view="beranda">Beranda</a></li>
+                        <li class="breadcrumb-item"><a href="#tulisan" data-view="tulisan">Tulisan &amp; Opini</a></li>
+                        <li class="breadcrumb-item active" aria-current="page" id="articleDetailBreadcrumb">Detail
+                            Tulisan</li>
+                    </ol>
+                </nav>
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                    <span class="category-tag" id="articleDetailCategory">Zakat &amp; Ekonomi Syariah</span>
+                    <span class="text-muted small" id="articleDetailMeta"></span>
+                </div>
+                <h1 class="h2 fw-bold mb-0" id="articleDetailTitle">Detail Tulisan</h1>
+            </div>
+        </header>
+
+        <div class="container py-5">
+            <div class="row g-4 align-items-start">
+                <div class="col-lg-8">
+                    <div class="editorial-panel">
+                        <div id="articleDetailBody" style="line-height: 1.85;"></div>
+                        <div
+                            class="mt-4 pt-3 border-top d-flex flex-wrap justify-content-between align-items-center gap-2">
+                            <a href="#tulisan" data-view="tulisan" class="btn btn-sm btn-outline-navy">
+                                <i class="bi bi-arrow-left me-1"></i>Kembali ke Arsip
+                            </a>
+                            <a href="#kontak" data-view="kontak" class="btn btn-sm btn-navy">Undang Narasumber</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="editorial-panel">
+                        <h2 class="h6 fw-bold mb-3">Tulisan Lainnya</h2>
+                        <div id="relatedArticlesList" class="d-flex flex-column gap-2 small"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 5: KONTAK & UNDANGAN
+         ====================================================================== -->
+    <section id="view-kontak" class="view-section py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-7">
+                    <div class="editorial-panel">
+                        <h1 class="h3 fw-bold mb-1">Kontak &amp; Undangan</h1>
+                        <div class="section-divider"></div>
+                        <p class="text-muted small mb-4">
+                            Formulir terstruktur untuk pengajuan narasumber seminar, kajian, atau wawancara media.
+                        </p>
+                        <div id="contactNotice" class="alert d-none"
+                            style="background-color: var(--cream-highlight); color: var(--navy-primary);">
+                            Pengajuan undangan berhasil dicatat di browser (simulasi). Pada produksi PHP/MySQL, data
+                            tersimpan ke tabel <code>pesan_kontak</code>.
+                        </div>
+                        <form id="invitationForm" class="row g-3" novalidate>
+                            <div class="col-md-6">
+                                <label for="invName" class="form-label fw-semibold small">Nama / Instansi *</label>
+                                <input type="text" id="invName" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="invEmail" class="form-label fw-semibold small">Email Resmi *</label>
+                                <input type="email" id="invEmail" class="form-control" required>
+                            </div>
+                            <div class="col-12">
+                                <label for="invTopic" class="form-label fw-semibold small">Topik / Agenda *</label>
+                                <textarea id="invTopic" class="form-control" rows="4" required></textarea>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-navy">Kirim Undangan</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="editorial-panel">
+                        <h2 class="h5 fw-bold mb-3">Profil &amp; Kanal Resmi</h2>
+                        <div class="list-group list-group-flush">
+                            <a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
+                                href="https://www.linkedin.com/in/mohan-60044427?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android"
+                                target="_blank" rel="noopener noreferrer">
+                                <span><i class="bi bi-linkedin me-2"></i>LinkedIn Profil</span>
+                                <i class="bi bi-box-arrow-up-right"></i>
+                            </a>
+                            <a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
+                                href="https://youtube.com/@mohanse?si=e0pXE_lwd2gjvjng" target="_blank"
+                                rel="noopener noreferrer">
+                                <span><i class="bi bi-youtube me-2"></i>YouTube (@mohanse)</span>
+                                <i class="bi bi-box-arrow-up-right"></i>
+                            </a>
+                            <a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
+                                href="https://www.facebook.com/share/1AEwyXtpLZ/" target="_blank"
+                                rel="noopener noreferrer">
+                                <span><i class="bi bi-facebook me-2"></i>Facebook</span>
+                                <i class="bi bi-box-arrow-up-right"></i>
+                            </a>
+                            <a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
+                                href="https://www.instagram.com/mohan_se?utm_source=qr&amp;cnvx=MWZuMXU2aWlpbGh4dw=="
+                                target="_blank" rel="noopener noreferrer">
+                                <span><i class="bi bi-instagram me-2"></i>Instagram (@mohan_se)</span>
+                                <i class="bi bi-box-arrow-up-right"></i>
+                            </a>
+                            <a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
+                                href="https://www.tiktok.com/@mohan_se?_r=1&amp;_t=ZS-9CLniJlChyn" target="_blank"
+                                rel="noopener noreferrer">
+                                <span><i class="bi bi-tiktok me-2"></i>TikTok (@mohan_se)</span>
+                                <i class="bi bi-box-arrow-up-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. FOOTER (Preserving Exact Multi-Column Structure + Official Links) -->
     <footer class="footer">
         <div class="container">
-            <div class="row gy-4 pb-4 border-bottom border-secondary border-opacity-25">
+            <div class="row gy-4 pb-4 border-bottom border-light border-opacity-10">
                 <div class="col-lg-5">
-                    <h5 class="font-serif fw-bold mb-3">Dr. Mohan, S.E., M.E.I.</h5>
-                    <p class="small text-light opacity-75 mb-0" style="max-width: 400px;">
+                    <h5 class="font-serif fw-bold text-white mb-3">Dr. Mohan, S.E., M.E.I.</h5>
+                    <p class="small text-light opacity-75 mb-3" style="max-width: 420px;">
                         Penggiat Zakat di Badan Amil Zakat Nasional (BAZNAS) dan pemerhati perkembangan masyarakat.
-                        Seluruh tulisan di situs ini merupakan dokumentasi gagasan dan refleksi pribadi.
+                        Seluruh tulisan di situs ini merupakan dokumentasi gagasan, kurasi sumber, dan refleksi pribadi.
                     </p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a class="social-pill"
+                            href="https://www.linkedin.com/in/mohan-60044427?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android"
+                            target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        <a class="social-pill" href="https://youtube.com/@mohanse?si=e0pXE_lwd2gjvjng" target="_blank"
+                            rel="noopener noreferrer">YouTube</a>
+                        <a class="social-pill" href="https://www.facebook.com/share/1AEwyXtpLZ/" target="_blank"
+                            rel="noopener noreferrer">Facebook</a>
+                        <a class="social-pill"
+                            href="https://www.instagram.com/mohan_se?utm_source=qr&amp;cnvx=MWZuMXU2aWlpbGh4dw=="
+                            target="_blank" rel="noopener noreferrer">Instagram</a>
+                        <a class="social-pill" href="https://www.tiktok.com/@mohan_se?_r=1&amp;_t=ZS-9CLniJlChyn"
+                            target="_blank" rel="noopener noreferrer">TikTok</a>
+                    </div>
                 </div>
                 <div class="col-6 col-lg-3">
-                    <h5 class="fw-semibold mb-3">Navigasi</h5>
+                    <h5 class="fw-semibold text-white mb-3">Navigasi</h5>
                     <ul class="list-unstyled d-flex flex-column gap-2 small">
-                        <li><a href="index.html">Beranda</a></li>
-                        <li><a href="profil.html">Profil &amp; Biografi</a></li>
-                        <li><a href="artikel.html">Tulisan &amp; Opini</a></li>
-                        <li><a href="kontak.html">Kontak &amp; Undangan</a></li>
+                        <li><a href="#beranda" data-view="beranda">Beranda</a></li>
+                        <li><a href="#profil" data-view="profil">Profil &amp; Biografi</a></li>
+                        <li><a href="#tulisan" data-view="tulisan">Tulisan &amp; Opini</a></li>
+                        <li><a href="#aktivitas" data-view="aktivitas">Aktivitas &amp; Gagasan</a></li>
+                        <li><a href="#kontak" data-view="kontak">Kontak &amp; Undangan</a></li>
                     </ul>
                 </div>
                 <div class="col-6 col-lg-4">
-                    <h5 class="fw-semibold mb-3">Kategori Kajian</h5>
+                    <h5 class="fw-semibold text-white mb-3">Kategori Kajian</h5>
                     <ul class="list-unstyled d-flex flex-column gap-2 small">
-                        <li><a href="artikel.html?kategori=zakat-ekonomi">Zakat &amp; Ekonomi Syariah</a></li>
-                        <li><a href="artikel.html?kategori=dakwah-pemikiran">Dakwah &amp; Pemikiran Islam</a></li>
-                        <li><a href="artikel.html?kategori=refleksi-spiritual">Pengembangan Diri &amp; Spiritual</a>
-                        </li>
+                        <li><a href="#tulisan" data-filter-category="Zakat & Ekonomi Syariah">Zakat &amp; Ekonomi
+                                Syariah</a></li>
+                        <li><a href="#tulisan" data-filter-category="Dakwah & Pemikiran Islam">Dakwah &amp; Pemikiran
+                                Islam</a></li>
+                        <li><a href="#tulisan" data-filter-category="Refleksi Diri & Spiritual">Refleksi Diri &amp;
+                                Spiritual</a></li>
                     </ul>
                 </div>
             </div>
             <div class="pt-4 d-flex flex-wrap justify-content-between align-items-center small opacity-75">
                 <span>&copy; 2026 Dr. Mohan, S.E., M.E.I. Hak Cipta Dilindungi.</span>
-                <span>Personal Website &amp; Digital Archive</span>
+                <span>Personal Website &amp; Digital Archive (Palet Biru Revisi)</span>
             </div>
         </div>
     </footer>
@@ -346,11 +973,11 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
                 </div>
                 <div class="modal-body">
-                    <form action="artikel.html" method="GET">
+                    <form id="modalSearchForm">
                         <div class="input-group">
-                            <input type="text" name="q" class="form-control form-control-lg"
+                            <input type="text" id="modalSearchInput" name="q" class="form-control form-control-lg"
                                 placeholder="Ketik kata kunci (misal: zakat, dakwah)..." required>
-                            <button class="btn btn-emerald" type="submit">Cari</button>
+                            <button class="btn btn-navy" type="submit">Cari</button>
                         </div>
                     </form>
                 </div>
@@ -358,8 +985,699 @@
         </div>
     </div>
 
+    <!-- Modal Pembaca Artikel Internal -->
+    <div class="modal fade" id="readerModal" tabindex="-1" aria-labelledby="readerModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div>
+                        <span id="readerModalMeta" class="small text-muted d-block"></span>
+                        <h5 class="modal-title font-serif fw-bold" id="readerModalTitle"></h5>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+                <div class="modal-body" id="readerModalBody" style="line-height: 1.85;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Offcanvas CMS Hybrid (Internal & External) -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="cmsOffcanvas" aria-labelledby="cmsOffcanvasLabel"
+        style="width: min(440px, 100vw);">
+        <div class="offcanvas-header border-bottom">
+            <h5 class="offcanvas-title font-serif fw-bold" id="cmsOffcanvasLabel">Kelola Konten (CMS Hybrid)</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Tutup"></button>
+        </div>
+        <div class="offcanvas-body">
+            <form id="cmsForm" class="row g-3 mb-4" novalidate>
+                <div class="col-6">
+                    <label for="cmsKind" class="form-label small fw-semibold">Bagian</label>
+                    <select id="cmsKind" class="form-select form-select-sm">
+                        <option value="article">Tulisan &amp; Opini</option>
+                        <option value="activity">Aktivitas &amp; Gagasan</option>
+                    </select>
+                </div>
+                <div class="col-6">
+                    <label for="cmsType" class="form-label small fw-semibold">Tipe</label>
+                    <select id="cmsType" class="form-select form-select-sm">
+                        <option value="internal">Internal (Mandiri)</option>
+                        <option value="eksternal">Eksternal (Link Luar)</option>
+                    </select>
+                </div>
+                <div class="col-12">
+                    <label for="cmsTitle" class="form-label small fw-semibold">Judul *</label>
+                    <input type="text" id="cmsTitle" class="form-control form-control-sm" required>
+                </div>
+                <div class="col-12">
+                    <label for="cmsCategory" class="form-label small fw-semibold">Kategori</label>
+                    <select id="cmsCategory" class="form-select form-select-sm">
+                        <option value="Zakat & Ekonomi Syariah">Zakat &amp; Ekonomi Syariah</option>
+                        <option value="Dakwah & Pemikiran Islam">Dakwah &amp; Pemikiran Islam</option>
+                        <option value="Refleksi Diri & Spiritual">Refleksi Diri &amp; Spiritual</option>
+                    </select>
+                </div>
+                <div class="col-12">
+                    <label for="cmsExcerpt" class="form-label small fw-semibold">Ringkasan *</label>
+                    <textarea id="cmsExcerpt" class="form-control form-control-sm" rows="2" required></textarea>
+                </div>
+                <div class="col-12" id="cmsInternalFields">
+                    <label for="cmsBody" class="form-label small fw-semibold">Isi Artikel / Kegiatan</label>
+                    <textarea id="cmsBody" class="form-control form-control-sm" rows="4"></textarea>
+                </div>
+                <div class="col-6 d-none" id="cmsSourceNameField">
+                    <label for="cmsSourceName" class="form-label small fw-semibold">Nama Sumber *</label>
+                    <input type="text" id="cmsSourceName" class="form-control form-control-sm" placeholder="BAZNAS">
+                </div>
+                <div class="col-6 d-none" id="cmsSourceUrlField">
+                    <label for="cmsSourceUrl" class="form-label small fw-semibold">URL Sumber *</label>
+                    <input type="url" id="cmsSourceUrl" class="form-control form-control-sm" placeholder="https://...">
+                </div>
+                <div class="col-12 d-flex gap-2">
+                    <button type="submit" class="btn btn-sm btn-navy flex-grow-1">Publikasikan</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" id="cmsResetBtn">Reset</button>
+                </div>
+            </form>
+
+            <h6 class="fw-bold small text-uppercase text-muted mb-2">Daftar Item Tersimpan</h6>
+            <div id="cmsItemList" class="d-flex flex-column gap-2"></div>
+        </div>
+    </div>
+
     <!-- Bootstrap 5.3 JS Bundle -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        (function () {
+            'use strict';
+
+            var STORAGE_KEY = 'drmohan_beranda_hybrid_v1';
+            var VALID_VIEWS = ['beranda', 'profil', 'tulisan', 'aktivitas', 'detail-kegiatan', 'detail-tulisan', 'kontak'];
+
+            var DEFAULT_STATE = {
+                articles: [
+                    {
+                        id: 'art-featured',
+                        featured: true,
+                        title: 'BAZNAS Bukan Sekadar Lembaga Penggalangan Sumbangan',
+                        category: 'Zakat & Ekonomi Syariah',
+                        dateLabel: '20 Agustus 2026',
+                        readTime: '6 menit baca',
+                        type: 'internal',
+                        sourceName: '',
+                        sourceUrl: '',
+                        excerpt: 'Membangun kesadaran ibadah harta, keadilan sosial, dan ketahanan nasional. Pengelolaan zakat yang amanah dan terstruktur melampaui aktivitas karitatif sesaat menuju pemberdayaan umat berkelanjutan.',
+                        body: [
+                            'Membangun kesadaran ibadah harta, keadilan sosial, dan ketahanan nasional menuntut tata kelola zakat yang profesional dan transparan.',
+                            'Pengelolaan zakat yang amanah dan terstruktur melampaui aktivitas karitatif sesaat menuju pemberdayaan mustahik yang berkelanjutan.'
+                        ]
+                    },
+                    {
+                        id: 'art-1',
+                        featured: false,
+                        title: 'Jangan Hanya Membuat Manusia Sejahtera, Bantu Mereka Menemukan Jalan Pulang kepada Allah',
+                        category: 'Refleksi Diri & Spiritual',
+                        dateLabel: '1 Nov 2026',
+                        readTime: '5 menit baca',
+                        type: 'internal',
+                        sourceName: '',
+                        sourceUrl: '',
+                        excerpt: 'Kesejahteraan materi tanpa arah spiritual sering kali menyisakan kehampaan. Pendampingan umat perlu menyentuh aspek lahiriah sekaligus ketenangan batin.',
+                        body: [
+                            'Kesejahteraan materi tanpa arah spiritual sering kali menyisakan kehampaan.',
+                            'Pendampingan umat perlu menyentuh aspek lahiriah sekaligus ketenangan batin.'
+                        ]
+                    },
+                    {
+                        id: 'art-2',
+                        featured: false,
+                        title: 'Jangan Diperbudak Keinginan, Belajarlah Mensyukuri Takaran Kehidupan',
+                        category: 'Refleksi Diri & Spiritual',
+                        dateLabel: '29 Okt 2026',
+                        readTime: '4 menit baca',
+                        type: 'internal',
+                        sourceName: '',
+                        sourceUrl: '',
+                        excerpt: 'Hidup akan terasa jauh lebih tenang ketika kita mulai membedakan antara kebutuhan hakiki dan dorongan keinginan yang tidak berujung.',
+                        body: [
+                            'Hidup akan terasa jauh lebih tenang ketika kita mulai membedakan antara kebutuhan hakiki dan dorongan keinginan yang tidak berujung.'
+                        ]
+                    },
+                    {
+                        id: 'art-3',
+                        featured: false,
+                        title: 'Karakteristik dan Segmentasi Dakwah 4 Imam Mazhab',
+                        category: 'Dakwah & Pemikiran Islam',
+                        dateLabel: '4 Apr 2026',
+                        readTime: '7 menit baca',
+                        type: 'eksternal',
+                        sourceName: 'Arsip Kajian',
+                        sourceUrl: 'https://youtube.com/@mohanse?si=e0pXE_lwd2gjvjng',
+                        excerpt: 'Memahami pendekatan rasional, tradisional, hingga kontekstual dari empat imam mazhab sebagai inspirasi strategi dakwah yang bijaksana.',
+                        body: []
+                    }
+                ],
+                activities: [
+                    {
+                        id: 'act-1',
+                        title: 'Forum Literasi Zakat & Pemberdayaan Ekonomi Umat',
+                        category: 'Zakat & Ekonomi Syariah',
+                        dateLabel: '12 Nov 2026',
+                        location: 'Dokumentasi Internal',
+                        type: 'internal',
+                        sourceName: '',
+                        sourceUrl: '',
+                        excerpt: 'Diskusi dan pemaparan kebijakan penghimpunan serta pendayagunaan zakat produktif.',
+                        body: 'Dokumentasi kegiatan mandiri yang membahas kesinambungan antara penghimpunan zakat dan pendampingan ekonomi mustahik.'
+                    },
+                    {
+                        id: 'act-2',
+                        title: 'Rekaman Kajian & Opini Video Resmi',
+                        category: 'Dakwah & Pemikiran Islam',
+                        dateLabel: '28 Okt 2026',
+                        location: 'YouTube (@mohanse)',
+                        type: 'eksternal',
+                        sourceName: 'YouTube',
+                        sourceUrl: 'https://youtube.com/@mohanse?si=e0pXE_lwd2gjvjng',
+                        excerpt: 'Tautan langsung ke kanal YouTube resmi @mohanse untuk menyimak kajian lengkap.',
+                        body: ''
+                    }
+                ]
+            };
+
+            function cloneDefaults() {
+                return {
+                    articles: DEFAULT_STATE.articles.map(function (a) {
+                        return Object.assign({}, a, {body: Array.isArray(a.body) ? a.body.slice() : []});
+                    }),
+                    activities: DEFAULT_STATE.activities.map(function (a) {
+                        return Object.assign({}, a);
+                    })
+                };
+            }
+
+            function loadState() {
+                try {
+                    var raw = window.localStorage.getItem(STORAGE_KEY);
+                    if (!raw) return cloneDefaults();
+                    var parsed = JSON.parse(raw);
+                    if (parsed && Array.isArray(parsed.articles) && Array.isArray(parsed.activities)) {
+                        return parsed;
+                    }
+                } catch (err) {
+                    // Fallback to defaults
+                }
+                return cloneDefaults();
+            }
+
+            var data = loadState();
+            var archiveFilter = {query: '', source: 'Semua', category: 'Semua'};
+            var activityFilterSource = 'Semua';
+
+            function saveState() {
+                try {
+                    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+                } catch (err) {
+                    // Ignore quota errors
+                }
+            }
+
+            function escapeHtml(str) {
+                return String(str == null ? '' : str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            function sanitizeHttpUrl(url) {
+                try {
+                    var parsed = new URL(String(url || '').trim());
+                    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+                        return parsed.href;
+                    }
+                } catch (err) {
+                    // Invalid URL
+                }
+                return '';
+            }
+
+            function switchView(viewName) {
+                var target = VALID_VIEWS.indexOf(viewName) !== -1 ? viewName : 'beranda';
+                document.querySelectorAll('.view-section').forEach(function (sec) {
+                    sec.classList.toggle('is-active', sec.id === 'view-' + target);
+                });
+                var navTarget = target === 'detail-kegiatan' ? 'aktivitas' : (target === 'detail-tulisan' ? 'tulisan' : target);
+                document.querySelectorAll('.navbar .nav-link[data-view]').forEach(function (link) {
+                    link.classList.toggle('active', link.getAttribute('data-view') === navTarget);
+                });
+                var collapseEl = document.getElementById('mainNav');
+                if (collapseEl && collapseEl.classList.contains('show') && window.bootstrap) {
+                    var inst = window.bootstrap.Collapse.getInstance(collapseEl);
+                    if (inst) inst.hide();
+                }
+                window.scrollTo(0, 0);
+            }
+
+            function openDetailView(kind, item) {
+                if (kind === 'activity') {
+                    document.getElementById('activityDetailBreadcrumb').textContent = item.title;
+                    document.getElementById('activityDetailCategory').textContent = item.category;
+                    document.getElementById('activityDetailMeta').textContent = '• ' + (item.dateLabel || 'Agenda') + ' • ' + (item.location || 'Internal');
+                    document.getElementById('activityDetailTitle').textContent = item.title;
+                    document.getElementById('activityMetaDate').textContent = item.dateLabel || '-';
+                    document.getElementById('activityMetaLocation').textContent = item.location || (item.sourceName || 'Internal');
+                    document.getElementById('activityMetaType').textContent = item.type === 'eksternal' ? 'Berita Eksternal' : 'Kegiatan Mandiri';
+
+                    var notice = document.getElementById('activityDetailExternalNotice');
+                    var extLink = document.getElementById('activityDetailExternalLink');
+                    var safeUrl = item.type === 'eksternal' ? sanitizeHttpUrl(item.sourceUrl) : '';
+                    if (notice && extLink && safeUrl) {
+                        extLink.href = safeUrl;
+                        notice.classList.remove('d-none');
+                    } else if (notice) {
+                        notice.classList.add('d-none');
+                    }
+
+                    var paragraphs = Array.isArray(item.body) ? item.body : [item.body || item.excerpt];
+                    document.getElementById('activityDetailBody').innerHTML = paragraphs.map(function (p) {
+                        return '<p>' + escapeHtml(p) + '</p>';
+                    }).join('');
+
+                    var relatedAct = document.getElementById('relatedActivitiesList');
+                    if (relatedAct) {
+                        relatedAct.innerHTML = data.activities.filter(function (a) {return a.id !== item.id;}).map(function (a) {
+                            return '<a href="#kegiatan" data-read-kind="activity" data-read-id="' + escapeHtml(a.id) + '" class="article-title-link fw-semibold">' + escapeHtml(a.title) + '</a>';
+                        }).join('') || '<span class="text-muted">Belum ada kegiatan lain.</span>';
+                    }
+
+                    switchView('detail-kegiatan');
+                    return;
+                }
+
+                document.getElementById('articleDetailBreadcrumb').textContent = item.title;
+                document.getElementById('articleDetailCategory').textContent = item.category;
+                document.getElementById('articleDetailMeta').textContent = '• ' + (item.dateLabel || 'Arsip') + (item.readTime ? ' • ' + item.readTime : '');
+                document.getElementById('articleDetailTitle').textContent = item.title;
+
+                var artParagraphs = Array.isArray(item.body) && item.body.length ? item.body : [item.body || item.excerpt];
+                document.getElementById('articleDetailBody').innerHTML = artParagraphs.map(function (p) {
+                    return '<p>' + escapeHtml(p) + '</p>';
+                }).join('');
+
+                var relatedArt = document.getElementById('relatedArticlesList');
+                if (relatedArt) {
+                    relatedArt.innerHTML = data.articles.filter(function (a) {return a.id !== item.id && a.type === 'internal';}).map(function (a) {
+                        return '<a href="#tulisan" data-read-kind="article" data-read-id="' + escapeHtml(a.id) + '" class="article-title-link fw-semibold">' + escapeHtml(a.title) + '</a>';
+                    }).join('') || '<span class="text-muted">Belum ada tulisan lain.</span>';
+                }
+
+                switchView('detail-tulisan');
+            }
+
+            function openReaderModal(item) {
+                var titleEl = document.getElementById('readerModalTitle');
+                var metaEl = document.getElementById('readerModalMeta');
+                var bodyEl = document.getElementById('readerModalBody');
+                if (!titleEl || !metaEl || !bodyEl) return;
+
+                titleEl.textContent = item.title;
+                metaEl.textContent = item.category + ' • ' + (item.dateLabel || 'Arsip') + (item.readTime ? ' • ' + item.readTime : '');
+                var paragraphs = Array.isArray(item.body) && item.body.length
+                    ? item.body
+                    : [item.body || item.excerpt];
+                bodyEl.innerHTML = paragraphs.map(function (p) {
+                    return '<p>' + escapeHtml(p) + '</p>';
+                }).join('');
+
+                var modalEl = document.getElementById('readerModal');
+                if (modalEl && window.bootstrap) {
+                    window.bootstrap.Modal.getOrCreateInstance(modalEl).show();
+                }
+            }
+
+            function createHybridCardHtml(item, kind, colClass) {
+                var safeExternalUrl = item.type === 'eksternal' ? sanitizeHttpUrl(item.sourceUrl) : '';
+                var isExternal = item.type === 'eksternal' && Boolean(safeExternalUrl);
+
+                var sourceBadge = isExternal
+                    ? '<span class="badge badge-source-external">Sumber: ' + escapeHtml(item.sourceName || 'Eksternal') + ' <i class="bi bi-box-arrow-up-right"></i></span>'
+                    : '<span class="badge badge-source-internal">' + (kind === 'article' ? 'Tulisan Asli' : 'Kegiatan Mandiri') + '</span>';
+
+                var actionAttrs = isExternal
+                    ? 'href="' + escapeHtml(safeExternalUrl) + '" target="_blank" rel="noopener noreferrer"'
+                    : 'href="#baca" data-read-kind="' + kind + '" data-read-id="' + escapeHtml(item.id) + '"';
+
+                var actionLabel = isExternal
+                    ? 'Buka Sumber <i class="bi bi-box-arrow-up-right"></i>'
+                    : (kind === 'article' ? 'Baca <i class="bi bi-arrow-right"></i>' : 'Detail <i class="bi bi-arrow-right"></i>');
+
+                return (
+                    '<div class="' + (colClass || 'col-md-4') + '">' +
+                    '<article class="article-card d-flex flex-column">' +
+                    '<div class="flex-grow-1">' +
+                    '<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">' +
+                    '<span class="category-tag">' + escapeHtml(item.category) + '</span>' +
+                    sourceBadge +
+                    '</div>' +
+                    '<h3 class="h5 fw-bold mb-2">' +
+                    '<a ' + actionAttrs + ' class="article-title-link">' + escapeHtml(item.title) + '</a>' +
+                    '</h3>' +
+                    '<p class="text-muted small mb-4">' + escapeHtml(item.excerpt) + '</p>' +
+                    '</div>' +
+                    '<div class="pt-3 border-top d-flex justify-content-between align-items-center small">' +
+                    '<span class="text-muted">' + escapeHtml(item.dateLabel || '') + (item.readTime ? ' • ' + escapeHtml(item.readTime) : '') + '</span>' +
+                    '<a ' + actionAttrs + ' class="read-more-link">' + actionLabel + '</a>' +
+                    '</div>' +
+                    '</article>' +
+                    '</div>'
+                );
+            }
+
+            function renderBerandaArticles() {
+                var featuredEl = document.getElementById('berandaFeaturedContainer');
+                var recentEl = document.getElementById('berandaRecentGrid');
+                if (!featuredEl || !recentEl || !data.articles.length) return;
+
+                var featured = data.articles[0];
+                var safeExt = featured.type === 'eksternal' ? sanitizeHttpUrl(featured.sourceUrl) : '';
+                var isExt = featured.type === 'eksternal' && Boolean(safeExt);
+
+                var ctaHtml = isExt
+                    ? '<a href="' + escapeHtml(safeExt) + '" target="_blank" rel="noopener noreferrer" class="btn btn-navy">Buka Sumber <i class="bi bi-box-arrow-up-right ms-1"></i></a>'
+                    : '<a href="#baca" data-read-kind="article" data-read-id="' + escapeHtml(featured.id) + '" class="btn btn-navy">Baca Selengkapnya</a>';
+
+                var badgeHtml = isExt
+                    ? '<span class="badge badge-source-external">Sumber: ' + escapeHtml(featured.sourceName || 'Eksternal') + '</span>'
+                    : '<span class="badge" style="background-color: var(--cream-highlight); color: var(--navy-primary);">Tulisan Pilihan</span>';
+
+                featuredEl.innerHTML =
+                    '<article class="featured-article">' +
+                    '<div class="row align-items-center gy-3">' +
+                    '<div class="col-lg-9">' +
+                    '<div class="d-flex flex-wrap align-items-center gap-2 mb-2">' +
+                    badgeHtml +
+                    '<span class="category-tag">' + escapeHtml(featured.category) + '</span>' +
+                    '<span class="text-muted small">• ' + escapeHtml(featured.dateLabel || '') + (featured.readTime ? ' • ' + escapeHtml(featured.readTime) : '') + '</span>' +
+                    '</div>' +
+                    '<h3 class="h4 fw-bold mb-2">' +
+                    (isExt
+                        ? '<a href="' + escapeHtml(safeExt) + '" target="_blank" rel="noopener noreferrer" class="article-title-link">' + escapeHtml(featured.title) + '</a>'
+                        : '<a href="#baca" data-read-kind="article" data-read-id="' + escapeHtml(featured.id) + '" class="article-title-link">' + escapeHtml(featured.title) + '</a>') +
+                    '</h3>' +
+                    '<p class="text-muted mb-0">' + escapeHtml(featured.excerpt) + '</p>' +
+                    '</div>' +
+                    '<div class="col-lg-3 text-lg-end">' + ctaHtml + '</div>' +
+                    '</div>' +
+                    '</article>';
+
+                var recent = data.articles.slice(1, 4);
+                recentEl.innerHTML = recent.map(function (item) {
+                    return createHybridCardHtml(item, 'article', 'col-md-4');
+                }).join('');
+            }
+
+            function renderArchiveArticles() {
+                var grid = document.getElementById('archiveArticlesGrid');
+                if (!grid) return;
+
+                var q = archiveFilter.query.trim().toLowerCase();
+                var list = data.articles.filter(function (item) {
+                    var okSource = archiveFilter.source === 'Semua' || item.type === archiveFilter.source;
+                    var okCat = archiveFilter.category === 'Semua' || item.category === archiveFilter.category;
+                    var okQuery = !q ||
+                        String(item.title).toLowerCase().indexOf(q) !== -1 ||
+                        String(item.excerpt).toLowerCase().indexOf(q) !== -1;
+                    return okSource && okCat && okQuery;
+                });
+
+                if (!list.length) {
+                    grid.innerHTML = '<div class="col-12"><div class="editorial-panel text-center text-muted">Tidak ada tulisan yang sesuai dengan filter.</div></div>';
+                    return;
+                }
+
+                grid.innerHTML = list.map(function (item) {
+                    return createHybridCardHtml(item, 'article', 'col-md-4');
+                }).join('');
+            }
+
+            function renderActivities() {
+                var grid = document.getElementById('activitiesGrid');
+                if (!grid) return;
+
+                var list = data.activities.filter(function (item) {
+                    return activityFilterSource === 'Semua' || item.type === activityFilterSource;
+                });
+
+                if (!list.length) {
+                    grid.innerHTML = '<div class="col-12"><div class="editorial-panel text-center text-muted">Belum ada aktivitas pada filter ini.</div></div>';
+                    return;
+                }
+
+                grid.innerHTML = list.map(function (item) {
+                    return createHybridCardHtml(item, 'activity', 'col-md-6');
+                }).join('');
+            }
+
+            function renderCmsList() {
+                var container = document.getElementById('cmsItemList');
+                if (!container) return;
+
+                var entries = data.articles.map(function (a) {
+                    return {kind: 'article', label: 'Tulisan', item: a};
+                }).concat(data.activities.map(function (a) {
+                    return {kind: 'activity', label: 'Aktivitas', item: a};
+                }));
+
+                container.innerHTML = entries.map(function (entry) {
+                    var item = entry.item;
+                    return (
+                        '<div class="p-2 border rounded d-flex justify-content-between align-items-center gap-2 bg-light">' +
+                        '<div class="small" style="min-width: 0;">' +
+                        '<div class="fw-semibold text-truncate">' + escapeHtml(item.title) + '</div>' +
+                        '<div class="text-muted">' + entry.label + ' • ' + (item.type === 'eksternal' ? 'Eksternal (' + escapeHtml(item.sourceName || 'Luar') + ')' : 'Internal') + '</div>' +
+                        '</div>' +
+                        '<button type="button" class="btn btn-sm btn-outline-danger" data-delete-kind="' + entry.kind + '" data-delete-id="' + escapeHtml(item.id) + '"><i class="bi bi-trash"></i></button>' +
+                        '</div>'
+                    );
+                }).join('');
+            }
+
+            function renderAll() {
+                renderBerandaArticles();
+                renderArchiveArticles();
+                renderActivities();
+                renderCmsList();
+            }
+
+            /* Portrait image fallback */
+            var portraitImg = document.getElementById('heroPortraitImg');
+            var portraitFrame = document.getElementById('heroPhotoFrame');
+            if (portraitImg && portraitFrame) {
+                portraitImg.addEventListener('error', function () {
+                    portraitFrame.classList.add('is-fallback');
+                });
+            }
+
+            /* Delegated click handlers */
+            document.addEventListener('click', function (e) {
+                var target = e.target;
+                if (!target || !target.closest) return;
+
+                var viewLink = target.closest('[data-view]');
+                if (viewLink) {
+                    e.preventDefault();
+                    switchView(viewLink.getAttribute('data-view'));
+                    return;
+                }
+
+                var catLink = target.closest('[data-filter-category]');
+                if (catLink) {
+                    e.preventDefault();
+                    archiveFilter.category = catLink.getAttribute('data-filter-category');
+                    document.querySelectorAll('#archiveCategoryFilters .filter-pill').forEach(function (btn) {
+                        btn.classList.toggle('active', btn.getAttribute('data-category') === archiveFilter.category);
+                    });
+                    renderArchiveArticles();
+                    switchView('tulisan');
+                    return;
+                }
+
+                var readLink = target.closest('[data-read-id]');
+                if (readLink) {
+                    e.preventDefault();
+                    var kind = readLink.getAttribute('data-read-kind');
+                    var id = readLink.getAttribute('data-read-id');
+                    var collection = kind === 'activity' ? data.activities : data.articles;
+                    var found = collection.find(function (x) {return x.id === id;});
+                    if (found) openDetailView(kind, found);
+                    return;
+                }
+
+                var sourcePill = target.closest('#archiveSourceFilters .filter-pill');
+                if (sourcePill) {
+                    archiveFilter.source = sourcePill.getAttribute('data-source');
+                    document.querySelectorAll('#archiveSourceFilters .filter-pill').forEach(function (b) {
+                        b.classList.toggle('active', b === sourcePill);
+                    });
+                    renderArchiveArticles();
+                    return;
+                }
+
+                var catPill = target.closest('#archiveCategoryFilters .filter-pill');
+                if (catPill) {
+                    archiveFilter.category = catPill.getAttribute('data-category');
+                    document.querySelectorAll('#archiveCategoryFilters .filter-pill').forEach(function (b) {
+                        b.classList.toggle('active', b === catPill);
+                    });
+                    renderArchiveArticles();
+                    return;
+                }
+
+                var actPill = target.closest('#activitySourceFilters .filter-pill');
+                if (actPill) {
+                    activityFilterSource = actPill.getAttribute('data-act-source');
+                    document.querySelectorAll('#activitySourceFilters .filter-pill').forEach(function (b) {
+                        b.classList.toggle('active', b === actPill);
+                    });
+                    renderActivities();
+                    return;
+                }
+
+                var delBtn = target.closest('[data-delete-id]');
+                if (delBtn) {
+                    var delKind = delBtn.getAttribute('data-delete-kind');
+                    var delId = delBtn.getAttribute('data-delete-id');
+                    if (delKind === 'activity') {
+                        data.activities = data.activities.filter(function (x) {return x.id !== delId;});
+                    } else {
+                        data.articles = data.articles.filter(function (x) {return x.id !== delId;});
+                    }
+                    saveState();
+                    renderAll();
+                }
+            });
+
+            /* Search modal */
+            var modalSearchForm = document.getElementById('modalSearchForm');
+            if (modalSearchForm) {
+                modalSearchForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    var input = document.getElementById('modalSearchInput');
+                    var val = input ? input.value : '';
+                    archiveFilter.query = val;
+                    var archiveInput = document.getElementById('archiveSearchInput');
+                    if (archiveInput) archiveInput.value = val;
+                    renderArchiveArticles();
+                    switchView('tulisan');
+                    var modalEl = document.getElementById('searchModal');
+                    if (modalEl && window.bootstrap) {
+                        var inst = window.bootstrap.Modal.getInstance(modalEl);
+                        if (inst) inst.hide();
+                    }
+                });
+            }
+
+            var archiveSearchInput = document.getElementById('archiveSearchInput');
+            if (archiveSearchInput) {
+                archiveSearchInput.addEventListener('input', function (e) {
+                    archiveFilter.query = e.target.value || '';
+                    renderArchiveArticles();
+                });
+            }
+
+            /* Invitation form */
+            var invitationForm = document.getElementById('invitationForm');
+            if (invitationForm) {
+                invitationForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    var n = (document.getElementById('invName') || {}).value || '';
+                    var em = (document.getElementById('invEmail') || {}).value || '';
+                    var tp = (document.getElementById('invTopic') || {}).value || '';
+                    if (!n.trim() || !em.trim() || !tp.trim()) return;
+                    invitationForm.reset();
+                    var notice = document.getElementById('contactNotice');
+                    if (notice) notice.classList.remove('d-none');
+                });
+            }
+
+            /* CMS toggle & submit */
+            var cmsType = document.getElementById('cmsType');
+            function syncCmsFields() {
+                var isExt = cmsType && cmsType.value === 'eksternal';
+                var internalBox = document.getElementById('cmsInternalFields');
+                var srcNameBox = document.getElementById('cmsSourceNameField');
+                var srcUrlBox = document.getElementById('cmsSourceUrlField');
+                if (internalBox) internalBox.classList.toggle('d-none', isExt);
+                if (srcNameBox) srcNameBox.classList.toggle('d-none', !isExt);
+                if (srcUrlBox) srcUrlBox.classList.toggle('d-none', !isExt);
+            }
+            if (cmsType) cmsType.addEventListener('change', syncCmsFields);
+            syncCmsFields();
+
+            var cmsForm = document.getElementById('cmsForm');
+            if (cmsForm) {
+                cmsForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    var kind = (document.getElementById('cmsKind') || {}).value || 'article';
+                    var type = (document.getElementById('cmsType') || {}).value || 'internal';
+                    var title = ((document.getElementById('cmsTitle') || {}).value || '').trim();
+                    var category = (document.getElementById('cmsCategory') || {}).value || 'Zakat & Ekonomi Syariah';
+                    var excerpt = ((document.getElementById('cmsExcerpt') || {}).value || '').trim();
+                    var bodyRaw = ((document.getElementById('cmsBody') || {}).value || '').trim();
+                    var sourceName = ((document.getElementById('cmsSourceName') || {}).value || '').trim();
+                    var sourceUrlRaw = ((document.getElementById('cmsSourceUrl') || {}).value || '').trim();
+
+                    if (!title || !excerpt) return;
+
+                    var safeUrl = '';
+                    if (type === 'eksternal') {
+                        safeUrl = sanitizeHttpUrl(sourceUrlRaw);
+                        if (!sourceName || !safeUrl) return;
+                    }
+
+                    var newItem = {
+                        id: kind + '-' + Date.now(),
+                        title: title,
+                        category: category,
+                        dateLabel: 'Baru Ditambahkan',
+                        readTime: kind === 'article' && type === 'internal' ? '4 menit baca' : '',
+                        type: type,
+                        sourceName: type === 'eksternal' ? sourceName : '',
+                        sourceUrl: type === 'eksternal' ? safeUrl : '',
+                        excerpt: excerpt,
+                        body: kind === 'article'
+                            ? (bodyRaw ? bodyRaw.split(/\n{2,}/) : [excerpt])
+                            : (bodyRaw || excerpt)
+                    };
+
+                    if (kind === 'activity') {
+                        data.activities.unshift(newItem);
+                        switchView('aktivitas');
+                    } else {
+                        data.articles.unshift(newItem);
+                        switchView('tulisan');
+                    }
+
+                    saveState();
+                    renderAll();
+                    cmsForm.reset();
+                    syncCmsFields();
+                });
+            }
+
+            var cmsResetBtn = document.getElementById('cmsResetBtn');
+            if (cmsResetBtn) {
+                cmsResetBtn.addEventListener('click', function () {
+                    data = cloneDefaults();
+                    saveState();
+                    renderAll();
+                });
+            }
+
+            renderAll();
+        })();
+    </script>
 </body>
 
 </html>

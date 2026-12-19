@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Profil &amp; Biografi — Dr. Mohan, S.E., M.E.I.</title>
     <meta name="description"
-        content="Biografi, latar belakang pendidikan, dan fokus kajian Dr. Mohan, S.E., M.E.I. sebagai penggiat zakat dan pemerhati ekonomi syariah.">
+        content="Biografi, riwayat pendidikan, fokus kajian, serta kanal resmi Dr. Mohan, S.E., M.E.I.">
 
     <!-- Bootstrap 5.3 CSS & Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -23,188 +23,181 @@
 
 <body>
 
-    <!-- NAVBAR -->
+    <!-- 1. NAVBAR -->
     <nav class="navbar navbar-expand-lg sticky-top">
         <div class="container">
             <a class="navbar-brand" href="index.html">Dr. Mohan, S.E., M.E.I.</a>
-            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
+
             <div class="collapse navbar-collapse" id="mainNav">
                 <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
                     <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
                     <li class="nav-item"><a class="nav-link active" href="profil.html">Profil</a></li>
                     <li class="nav-item"><a class="nav-link" href="artikel.html">Tulisan &amp; Opini</a></li>
                     <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak &amp; Undangan</a></li>
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <button class="btn btn-sm btn-outline-secondary px-3 py-2" data-bs-toggle="modal"
+                            data-bs-target="#searchModal" title="Cari Tulisan">
+                            <i class="bi bi-search me-1"></i> Cari
+                        </button>
+                    </li>
                 </ul>
             </div>
         </div>
     </nav>
 
-    <!-- PAGE HEADER -->
+    <!-- 2. PAGE HEADER -->
     <header class="page-header">
         <div class="container">
             <nav aria-label="breadcrumb">
-                <ol class="breadcrumb small mb-2">
+                <ol class="breadcrumb mb-2 small">
                     <li class="breadcrumb-item"><a href="index.html">Beranda</a></li>
                     <li class="breadcrumb-item active" aria-current="page">Profil</li>
                 </ol>
             </nav>
-            <h1 class="h2 fw-bold mb-0">Profil &amp; Biografi</h1>
-            <div class="section-divider"></div>
+            <h1 class="h2 fw-bold mb-2">Profil &amp; Biografi</h1>
             <p class="text-muted mb-0" style="max-width: 650px;">
-                Mengenal lebih dekat latar belakang keilmuan, pengabdian di ekosistem pengelolaan zakat, serta gagasan
-                pemberdayaan masyarakat.
+                Ringkasan rekam jejak akademik, fokus pemikiran, serta kanal resmi untuk keperluan publikasi, seminar,
+                dan undangan narasumber.
             </p>
         </div>
     </header>
 
-    <!-- KONTEN PROFIL -->
-    <main class="py-5">
+    <!-- 3. RINGKASAN PROFIL -->
+    <section class="py-5">
         <div class="container">
-            <div class="row gy-5 align-items-start">
-                <!-- Kolom Kiri: Kartu Foto & Identitas Ringkas -->
+            <div class="row align-items-start gy-5">
                 <div class="col-lg-4">
-                    <div class="card border rounded-3 overflow-hidden shadow-sm">
-                        <img src="https://placehold.co/480x560/0F4C3A/FFFFFF?text=Dr.+Mohan%2C+S.E.%2C+M.E.I."
-                            alt="Dr. Mohan, S.E., M.E.I." class="w-100 object-fit-cover" style="aspect-ratio: 4/5;">
-                        <div class="card-body p-4">
-                            <h2 class="h5 fw-bold mb-1">Dr. Mohan, S.E., M.E.I.</h2>
-                            <p class="small text-muted mb-3">Penggiat Zakat &amp; Pemerhati Ekonomi Syariah</p>
-                            <hr>
-                            <ul class="list-unstyled small d-flex flex-column gap-2 mb-4">
-                                <li class="d-flex align-items-start gap-2">
-                                    <i class="bi bi-building text-success mt-1"></i>
-                                    <span>Penggiat Zakat di Badan Amil Zakat Nasional (BAZNAS)</span>
-                                </li>
-                                <li class="d-flex align-items-start gap-2">
-                                    <i class="bi bi-mortarboard text-success mt-1"></i>
-                                    <span>Doktor Bidang Ekonomi Islam / Studi Keislaman</span>
-                                </li>
-                                <li class="d-flex align-items-start gap-2">
-                                    <i class="bi bi-pen text-success mt-1"></i>
-                                    <span>Penulis Opini &amp; Narasumber Kajian ZIS</span>
-                                </li>
-                            </ul>
-                            <a href="kontak.html" class="btn btn-emerald w-100">
-                                <i class="bi bi-envelope me-2"></i>Undang Narasumber / Diskusi
+                    <div class="hero-photo-wrapper mb-4">
+                        <img src="https://placehold.co/480x600/010736/FCF1D0?text=Foto+Resmi%0ADr.+Mohan"
+                            alt="Dr. Mohan, S.E., M.E.I." class="hero-photo">
+                    </div>
+
+                    <div class="article-card p-4">
+                        <h2 class="h6 fw-bold mb-3">Tautan Profesional &amp; Media Sosial</h2>
+                        <div class="d-flex flex-column gap-2 small">
+                            <a href="https://www.linkedin.com/in/mohan-60044427?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                                target="_blank" rel="noopener noreferrer" class="read-more-link">
+                                <i class="bi bi-linkedin"></i> LinkedIn Resmi
+                            </a>
+                            <a href="https://youtube.com/@mohanse?si=e0pXE_lwd2gjvjng" target="_blank"
+                                rel="noopener noreferrer" class="read-more-link">
+                                <i class="bi bi-youtube"></i> YouTube (@mohanse)
+                            </a>
+                            <a href="https://www.facebook.com/share/1AEwyXtpLZ/" target="_blank"
+                                rel="noopener noreferrer" class="read-more-link">
+                                <i class="bi bi-facebook"></i> Facebook
+                            </a>
+                            <a href="https://www.instagram.com/mohan_se?utm_source=qr&cnvx=MWZuMXU2aWlpbGh4dw=="
+                                target="_blank" rel="noopener noreferrer" class="read-more-link">
+                                <i class="bi bi-instagram"></i> Instagram (@mohan_se)
+                            </a>
+                            <a href="https://www.tiktok.com/@mohan_se?_r=1&_t=ZS-9CLniJlChyn" target="_blank"
+                                rel="noopener noreferrer" class="read-more-link">
+                                <i class="bi bi-tiktok"></i> TikTok (@mohan_se)
                             </a>
                         </div>
                     </div>
                 </div>
 
-                <!-- Kolom Kanan: Narasi Biografi, Pendidikan, & Fokus Kajian -->
                 <div class="col-lg-8">
-                    <section class="mb-5">
-                        <h2 class="h4 fw-bold mb-3" style="color: var(--primary-dark);">Tentang Dr. Mohan</h2>
-                        <p>
-                            <strong>Dr. Mohan, S.E., M.E.I.</strong> adalah seorang praktisi, akademisi, dan penggiat
-                            zakat yang mendedikasikan pemikiran serta aktivitasnya pada penguatan tata kelola dana umat
-                            dan ekonomi syariah di Indonesia.
-                        </p>
-                        <p>
-                            Melalui keterlibatannya sebagai penggiat zakat di <strong>Badan Amil Zakat Nasional
-                                (BAZNAS)</strong>, beliau memandang bahwa zakat, infak, dan sedekah (ZIS) bukan sekadar
-                            aktivitas karitatif sesaat, melainkan instrumen strategis untuk membangun kesadaran ibadah
-                            harta, menegakkan keadilan sosial, dan memperkuat ketahanan ekonomi masyarakat.
-                        </p>
-                        <p class="mb-0">
-                            Selain berkiprah di bidang pengelolaan zakat, beliau aktif menuangkan gagasan melalui
-                            tulisan-tulisan reflektif yang memadukan analisis ekonomi Islam, metodologi dakwah ulama
-                            salaf, serta pembinaan spiritualitas diri.
-                        </p>
-                    </section>
+                    <span class="category-tag mb-2 d-inline-block">Biografi Singkat</span>
+                    <h2 class="h3 fw-bold mb-2">Dr. Mohan, S.E., M.E.I.</h2>
+                    <div class="section-divider"></div>
+                    <p class="text-muted">
+                        Praktisi dan penggiat zakat yang menaruh perhatian besar pada penguatan tata kelola dana umat,
+                        ekonomi syariah, metodologi dakwah kontekstual, serta pembinaan spiritual masyarakat.
+                    </p>
+                    <p class="text-muted">
+                        Melalui tulisan opini, forum kajian, dan pendampingan kelembagaan, gagasan-gagasan yang dihimpun
+                        di situs ini diarahkan agar zakat dan nilai keislaman hadir sebagai instrumen keadilan sosial
+                        yang terukur dan berkelanjutan.
+                    </p>
 
-                    <!-- Latar Belakang Pendidikan -->
-                    <section class="mb-5">
-                        <h2 class="h4 fw-bold mb-3" style="color: var(--primary-dark);">Latar Belakang Pendidikan</h2>
-                        <div class="border-start border-2 ps-4 ms-2 d-flex flex-column gap-4"
-                            style="border-color: var(--accent-gold) !important;">
-                            <div>
-                                <span class="badge mb-1"
-                                    style="background-color: var(--bg-soft-emerald); color: var(--primary-emerald);">Program
-                                    Doktor (S3)</span>
-                                <h3 class="h6 fw-bold mb-1">Doktor (Dr.)</h3>
-                                <p class="small text-muted mb-0">Pendalaman kajian ekonomi Islam, manajemen zakat, dan
-                                    pemberdayaan umat.</p>
-                            </div>
-                            <div>
-                                <span class="badge mb-1"
-                                    style="background-color: var(--bg-soft-emerald); color: var(--primary-emerald);">Program
-                                    Magister (S2)</span>
-                                <h3 class="h6 fw-bold mb-1">Magister Ekonomi Islam (M.E.I.)</h3>
-                                <p class="small text-muted mb-0">Fokus pada instrumen keuangan sosial syariah dan
-                                    kebijakan ekonomi Islam.</p>
-                            </div>
-                            <div>
-                                <span class="badge mb-1"
-                                    style="background-color: var(--bg-soft-emerald); color: var(--primary-emerald);">Program
-                                    Sarjana (S1)</span>
-                                <h3 class="h6 fw-bold mb-1">Sarjana Ekonomi (S.E.)</h3>
-                                <p class="small text-muted mb-0">Landasan keilmuan ekonomi dan tata kelola kelembagaan.
-                                </p>
-                            </div>
-                        </div>
-                    </section>
-
-                    <!-- Bidang Fokus & Kompetensi -->
-                    <section>
-                        <h2 class="h4 fw-bold mb-3" style="color: var(--primary-dark);">Fokus Kajian &amp; Tema Diskusi
-                        </h2>
+                    <!-- Riwayat Pendidikan -->
+                    <div class="mt-5">
+                        <h3 class="h5 fw-bold mb-3">Riwayat Pendidikan</h3>
                         <div class="row g-3">
-                            <div class="col-md-6">
-                                <div class="p-3 rounded-3 border h-100" style="background-color: var(--bg-ivory);">
-                                    <h3 class="h6 fw-bold mb-1"><i
-                                            class="bi bi-check2-circle text-success me-2"></i>Tata Kelola &amp; Fikih
-                                        Zakat</h3>
-                                    <p class="small text-muted mb-0">Rambu-rambu penyaluran 8 asnaf, pencegahan
-                                        penyimpangan dana ZIS, dan skema pendayagunaan produktif.</p>
+                            <div class="col-md-4">
+                                <div class="pillar-card p-4">
+                                    <span class="category-tag d-inline-block mb-2">Strata 1 (S1)</span>
+                                    <h4 class="h6 fw-bold mb-1">Sarjana Ekonomi (S.E.)</h4>
+                                    <p class="small text-muted mb-0">Diperbarui sesuai dokumen CV resmi.</p>
                                 </div>
                             </div>
-                            <div class="col-md-6">
-                                <div class="p-3 rounded-3 border h-100" style="background-color: var(--bg-ivory);">
-                                    <h3 class="h6 fw-bold mb-1"><i
-                                            class="bi bi-check2-circle text-success me-2"></i>Ekonomi Sosial Syariah
-                                    </h3>
-                                    <p class="small text-muted mb-0">Peran kelembagaan zakat sebagai pilar keadilan
-                                        sosial dan ketahanan ekonomi nasional.</p>
+                            <div class="col-md-4">
+                                <div class="pillar-card p-4">
+                                    <span class="category-tag d-inline-block mb-2">Strata 2 (S2)</span>
+                                    <h4 class="h6 fw-bold mb-1">Magister Ekonomi Islam (M.E.I.)</h4>
+                                    <p class="small text-muted mb-0">Diperbarui sesuai dokumen CV resmi.</p>
                                 </div>
                             </div>
-                            <div class="col-md-6">
-                                <div class="p-3 rounded-3 border h-100" style="background-color: var(--bg-ivory);">
-                                    <h3 class="h6 fw-bold mb-1"><i
-                                            class="bi bi-check2-circle text-success me-2"></i>Strategi &amp; Segmentasi
-                                        Dakwah</h3>
-                                    <p class="small text-muted mb-0">Kajian pendekatan dakwah empat imam mazhab yang
-                                        relevan dengan karakter audiens modern.</p>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="p-3 rounded-3 border h-100" style="background-color: var(--bg-ivory);">
-                                    <h3 class="h6 fw-bold mb-1"><i
-                                            class="bi bi-check2-circle text-success me-2"></i>Spiritualitas &amp;
-                                        Pengembangan Diri</h3>
-                                    <p class="small text-muted mb-0">Muhasabah diri, manajemen hati, dan menyelaraskan
-                                        kesejahteraan materi dengan nilai ukhrawi.</p>
+                            <div class="col-md-4">
+                                <div class="pillar-card p-4">
+                                    <span class="category-tag d-inline-block mb-2">Strata 3 (S3)</span>
+                                    <h4 class="h6 fw-bold mb-1">Doktor (Dr.)</h4>
+                                    <p class="small text-muted mb-0">Diperbarui sesuai dokumen CV resmi.</p>
                                 </div>
                             </div>
                         </div>
-                    </section>
+                    </div>
+
+                    <!-- Fokus Kajian & Peran -->
+                    <div class="mt-5">
+                        <h3 class="h5 fw-bold mb-3">Fokus Kajian &amp; Aktivitas</h3>
+                        <div class="featured-article p-4">
+                            <ul class="mb-0 d-flex flex-column gap-2 text-muted">
+                                <li><strong>Tata Kelola &amp; Kebijakan Zakat:</strong> Edukasi fikih zakat, literasi
+                                    muzaki, dan penguatan peran kelembagaan.</li>
+                                <li><strong>Dakwah &amp; Pemikiran Islam:</strong> Kajian tematik, segmentasi dakwah,
+                                    dan
+                                    pendekatan moderat.</li>
+                                <li><strong>Pengembangan Diri &amp; Spiritual:</strong> Muhasabah, manajemen hati, dan
+                                    produktivitas berbasis nilai.</li>
+                                <li><strong>Kurasi Gagasan &amp; Kegiatan:</strong> Dokumentasi agenda internal serta
+                                    rujukan berita/tulisan dari media eksternal.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 d-flex flex-wrap gap-3">
+                        <a href="kontak.html" class="btn btn-emerald">
+                            <i class="bi bi-envelope me-2"></i>Ajukan Undangan / Wawancara
+                        </a>
+                        <a href="artikel.html" class="btn btn-outline-emerald">
+                            Jelajahi Tulisan &amp; Opini
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
-    </main>
+    </section>
 
-    <!-- FOOTER -->
+    <!-- 4. FOOTER -->
     <footer class="footer">
         <div class="container">
             <div class="row gy-4 pb-4 border-bottom border-secondary border-opacity-25">
                 <div class="col-lg-5">
                     <h5 class="font-serif fw-bold mb-3">Dr. Mohan, S.E., M.E.I.</h5>
-                    <p class="small text-light opacity-75 mb-0" style="max-width: 400px;">
+                    <p class="small text-light opacity-75 mb-3" style="max-width: 400px;">
                         Penggiat Zakat di Badan Amil Zakat Nasional (BAZNAS) dan pemerhati perkembangan masyarakat.
                         Seluruh tulisan di situs ini merupakan dokumentasi gagasan dan refleksi pribadi.
                     </p>
+                    <div class="d-flex flex-wrap gap-3 small">
+                        <a href="https://www.linkedin.com/in/mohan-60044427?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                            target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        <a href="https://youtube.com/@mohanse?si=e0pXE_lwd2gjvjng" target="_blank"
+                            rel="noopener noreferrer">YouTube</a>
+                        <a href="https://www.facebook.com/share/1AEwyXtpLZ/" target="_blank"
+                            rel="noopener noreferrer">Facebook</a>
+                        <a href="https://www.instagram.com/mohan_se?utm_source=qr&cnvx=MWZuMXU2aWlpbGh4dw=="
+                            target="_blank" rel="noopener noreferrer">Instagram</a>
+                        <a href="https://www.tiktok.com/@mohan_se?_r=1&_t=ZS-9CLniJlChyn" target="_blank"
+                            rel="noopener noreferrer">TikTok</a>
+                    </div>
                 </div>
                 <div class="col-6 col-lg-3">
                     <h5 class="fw-semibold mb-3">Navigasi</h5>
@@ -232,6 +225,28 @@
         </div>
     </footer>
 
+    <!-- Modal Pencarian Cepat -->
+    <div class="modal fade" id="searchModal" tabindex="-1" aria-labelledby="searchModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title font-serif fw-bold" id="searchModalLabel">Cari Tulisan</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+                <div class="modal-body">
+                    <form action="artikel.html" method="GET">
+                        <div class="input-group">
+                            <input type="text" name="q" class="form-control form-control-lg"
+                                placeholder="Ketik kata kunci (misal: zakat, dakwah)..." required>
+                            <button class="btn btn-emerald" type="submit">Cari</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5.3 JS Bundle -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 
